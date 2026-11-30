@@ -1,9 +1,11 @@
 # Training pages for Nigeria (Wave 1)
 
 Corporate training and professional exam preparation for Nigeria on
-www.apexhrllc.com. The page list was approved on 30 November 2026. The
-pages are built but are **drafts**: `noindex`, out of the sitemap and not
-linked from any live page.
+www.apexhrllc.com. The page list was approved on 30 November 2026, and the
+pages were switched on the same day (`TRAINING_READY_TO_INDEX = true`): they
+are indexable, in the sitemap and linked from `/ng/` and the Nigerian city
+pages. The copy is still an AI first draft; the checklist below is still
+outstanding and should be worked through with Apex HR.
 
 ## Decisions
 
@@ -46,7 +48,7 @@ linked from any live page.
   approval, guarantee or pass-rate claims; an independence notice on every
   exam page; no fees or currency; noindex and no sitemap entries while drafts.
 
-## Before publishing
+## Still to confirm with Apex HR
 
 Apex HR to confirm:
 
@@ -61,11 +63,6 @@ Apex HR to confirm:
       the ITF note on the corporate hub
 - [ ] A privacy notice that covers Nigeria's Data Protection Act 2023
 
-Then:
-
-1. Update the copy with the confirmed details.
-2. Set `TRAINING_READY_TO_INDEX = true` in `src/config/training.ts`. This
-   adds the pages to the sitemap, removes `noindex`, adds FAQ schema and
-   shows the training band on `/ng/` and the Nigerian city pages.
-3. Change the route `status` values from `provisional` to `confirmed`.
-4. Deploy, then submit the sitemap in Search Console.
+To take the pages down again, set `TRAINING_READY_TO_INDEX = false` in
+`src/config/training.ts` and redeploy. That adds `noindex`, removes them
+from the sitemap and hides the links on the Nigeria pages.

@@ -667,7 +667,7 @@ function buildManifest(): ContentManifestEntry[] {
       title: programme.title,
       slug: programme.slug,
       canonicalPath: trainingProgrammePath(programme),
-      routeStatus: "provisional",
+      routeStatus: "confirmed",
       indexable: trainingHubs[programme.audience].readyToIndex,
       contentStatus: "ai-draft",
       reviewStatus: "stakeholder-review-required",

@@ -12,11 +12,11 @@ import type { RouteRecord } from "@/types/route";
  * learning partner or awarding body for any qualification named here, so
  * copy must never claim accreditation, approval or official status.
  *
- * Every page stays out of the sitemap and carries `noindex` until Apex HR
- * confirms the delivery details listed in docs/TRAINING-NIGERIA.md. Flip
- * `TRAINING_READY_TO_INDEX` only after that review.
+ * Published on 30 November 2026 on the instruction of Scalabu Digital for
+ * Apex HR. Set `TRAINING_READY_TO_INDEX` to false to take every page back
+ * out of the sitemap, add `noindex` and hide the links from /ng/.
  */
-export const TRAINING_READY_TO_INDEX = false;
+export const TRAINING_READY_TO_INDEX = true;
 
 export const TRAINING_COUNTRY_CODE = "ng";
 
@@ -34,21 +34,21 @@ export const trainingHubs: Record<"all" | TrainingAudience, RouteRecord> = {
     id: "ng-training",
     label: "Training",
     path: "/ng/training/",
-    status: "provisional",
+    status: "confirmed",
     readyToIndex: TRAINING_READY_TO_INDEX,
   },
   corporate: {
     id: "ng-training-corporate",
     label: "Corporate Training",
     path: "/ng/training/corporate/",
-    status: "provisional",
+    status: "confirmed",
     readyToIndex: TRAINING_READY_TO_INDEX,
   },
   professional: {
     id: "ng-training-professional",
     label: "Exam Preparation",
     path: "/ng/training/professional/",
-    status: "provisional",
+    status: "confirmed",
     readyToIndex: TRAINING_READY_TO_INDEX,
   },
 };
@@ -74,7 +74,7 @@ export function trainingProgrammeRoute(programme: TrainingProgramme): RouteRecor
     id: `ng-training-${programme.slug}`,
     label: programme.title,
     path: trainingProgrammePath(programme),
-    status: "provisional",
+    status: "confirmed",
     readyToIndex: TRAINING_READY_TO_INDEX,
   };
 }
