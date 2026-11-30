@@ -19,6 +19,8 @@ import {
   talentPoolPageContent,
 } from "@/content/supporting-pages-data";
 import { privacyPolicyLead } from "@/content/privacy-policy-data";
+import { trainingHubs, trainingProgrammePath, trainingProgrammes } from "@/config/training";
+import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";
 import {
   CASE_STUDY_ROUTE_STATUS,
   caseStudyContent,
@@ -633,6 +635,55 @@ function buildManifest(): ContentManifestEntry[] {
     h1: "The people behind Apex HR",
     legalReviewRequired: false,
   });
+
+  // Nigeria training pages (Wave 1) — src/config/training.ts.
+  for (const id of ["all", "corporate", "professional"] as const) {
+    const hub = getTrainingHubContent(id);
+    const route = trainingHubs[id];
+    entries.push({
+      pageType: "training",
+      title: route.label,
+      slug: "",
+      canonicalPath: route.path,
+      routeStatus: route.status,
+      indexable: route.readyToIndex,
+      contentStatus: "ai-draft",
+      reviewStatus: "stakeholder-review-required",
+      primaryAudience: id === "corporate" ? "employer" : id === "professional" ? "candidate" : "general",
+      primaryIntent: "Route Nigerian organisations and professionals to the right training",
+      primaryKeyword: hub.primaryKeyword,
+      metaTitle: hub.metaTitle,
+      metaDescription: hub.metaDescription,
+      h1: hub.h1,
+      parent: id === "all" ? "/ng/" : trainingHubs.all.path,
+      legalReviewRequired: id !== "professional",
+    });
+  }
+  for (const programme of trainingProgrammes) {
+    const content = getTrainingProgrammeContent(programme.slug);
+    if (!content) continue;
+    entries.push({
+      pageType: "training",
+      title: programme.title,
+      slug: programme.slug,
+      canonicalPath: trainingProgrammePath(programme),
+      routeStatus: "confirmed",
+      indexable: trainingHubs[programme.audience].readyToIndex,
+      contentStatus: "ai-draft",
+      reviewStatus: "stakeholder-review-required",
+      primaryAudience: programme.audience === "corporate" ? "employer" : "candidate",
+      primaryIntent:
+        programme.audience === "corporate"
+          ? `Win training proposal requests for ${programme.title} from Nigerian organisations`
+          : `Win exam preparation enquiries for ${programme.title} from professionals in Nigeria`,
+      primaryKeyword: content.primaryKeyword,
+      metaTitle: content.metaTitle,
+      metaDescription: content.metaDescription,
+      h1: content.h1,
+      parent: trainingHubs[programme.audience].path,
+      legalReviewRequired: content.legalReviewRequired,
+    });
+  }
 
   return entries;
 }
