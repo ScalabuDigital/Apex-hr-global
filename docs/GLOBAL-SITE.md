@@ -61,6 +61,7 @@ To add a country: add it to both files above and copy any
 | Countries hub | `/locations/` |
 | Insights article | `/{slug}/` (WordPress) |
 | Vacancy | `/jobs/{slug}/` (WordPress) |
+| Nigeria training (draft) | `/ng/training/…` — see docs/TRAINING-NIGERIA.md |
 
 There are no talent-acquisition role pages (`/talent-acquisition/…`): the
 UK build's 62 role pages were UK-specific and were removed.

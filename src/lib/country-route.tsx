@@ -7,6 +7,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { homeHreflang } from "@/lib/seo/hreflang";
 import { getBreadcrumbJsonLd, getServiceJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 import { routes } from "@/config/routes";
+import { TrainingBand } from "@/components/sections/training-band";
 import type { RouteRecord } from "@/types/route";
 
 /**
@@ -65,6 +66,7 @@ export function CountryPage({ countryCode }: { countryCode: string }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLdScript(jsonLd) }} />
       <LocationPageTemplate title={location.title} breadcrumbTrail={breadcrumbTrail} location={content} />
+      <TrainingBand countryCode={location.countryCode} />
     </>
   );
 }

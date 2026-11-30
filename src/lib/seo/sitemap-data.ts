@@ -86,6 +86,7 @@ function classifyPageType(pageType: PageType): LocalGroupKey | "insight" {
     case "service":
     case "serviceLocation":
     case "serviceCategoryLocation":
+    case "training":
       return "service";
     case "sector":
       return "sector";

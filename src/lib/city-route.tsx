@@ -7,6 +7,7 @@ import { CityPageTemplate } from "@/components/templates/city-page-template";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { getBreadcrumbJsonLd, getServiceJsonLd, toJsonLdScript } from "@/lib/seo/structured-data";
 import { routes } from "@/config/routes";
+import { TrainingBand } from "@/components/sections/training-band";
 import type { ContentFaqItem } from "@/types/content";
 import type { RouteRecord } from "@/types/route";
 
@@ -84,6 +85,7 @@ export function CityRoutePage({ countryCode, citySlug }: { countryCode: string; 
         breadcrumbTrail={breadcrumbTrail}
         faqs={faqs}
       />
+      <TrainingBand countryCode={country.countryCode} />
     </>
   );
 }
