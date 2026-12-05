@@ -12,11 +12,16 @@ import { getService } from "@/config/services";
 import { routes } from "@/config/routes";
 import { siteConfig } from "@/config/site";
 import {
+  TRAINING_SECTIONS,
+  programmeSection,
+  programmesForSubject,
+  programmesInSection,
   programmesFor,
   trainingHubs,
   trainingProgrammePath,
   type TrainingAudience,
   type TrainingProgramme,
+  type TrainingSection,
 } from "@/config/training";
 import {
   examIndependenceNotice,
@@ -25,10 +30,33 @@ import {
 } from "@/content/training-data";
 import type { RouteRecord } from "@/types/route";
 
-const audienceLabel: Record<TrainingAudience, string> = {
+const sectionLabel: Record<TrainingSection, string> = {
   corporate: "Corporate training · Nigeria",
   professional: "Exam preparation · Nigeria",
+  "project-management": "Project management training · Nigeria",
+  "business-analysis": "Business analysis training · Nigeria",
 };
+
+/** Heading for a list of a section's programmes on the all-training hub. */
+const sectionListHeading: Record<TrainingSection, string> = {
+  corporate: "Programmes for organisations",
+  professional: "Exam preparation for professionals",
+  "project-management": "Project management courses",
+  "business-analysis": "Business analysis courses",
+};
+
+const sectionLinkLabel: Record<TrainingSection, string> = {
+  corporate: "About corporate training",
+  professional: "About exam preparation",
+  "project-management": "About project management training",
+  "business-analysis": "About business analysis training",
+};
+
+const isSubjectHub = (id: TrainingSection): id is "project-management" | "business-analysis" =>
+  id === "project-management" || id === "business-analysis";
+
+/** Corporate programme, exam preparation, or a course for individuals with no exam. */
+type ProgrammeKind = "corporate" | "exam" | "course";
 
 function Hero({
   trail,
@@ -76,8 +104,8 @@ function Hero({
   );
 }
 
-function ProgrammeList({ audience, excludeSlug }: { audience: TrainingAudience; excludeSlug?: string }) {
-  const programmes = programmesFor(audience).filter((programme) => programme.slug !== excludeSlug);
+function ProgrammeList({ programmes: all, excludeSlug }: { programmes: TrainingProgramme[]; excludeSlug?: string }) {
+  const programmes = all.filter((programme) => programme.slug !== excludeSlug);
   return (
     <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {programmes.map((programme) => (
@@ -164,12 +192,19 @@ function EnquirySection({
 }
 
 export function TrainingHubTemplate({ hub, trail }: { hub: TrainingHubContent; trail: RouteRecord[] }) {
-  const audience = hub.id === "all" ? undefined : hub.id;
+  const section = hub.id === "all" ? undefined : hub.id;
+  const audience: TrainingAudience | undefined = section === undefined ? undefined : section === "corporate" ? "corporate" : "professional";
+  const groups: { key: string; heading: string; programmes: TrainingProgramme[]; link?: TrainingSection }[] =
+    section === undefined
+      ? TRAINING_SECTIONS.map((key) => ({ key, heading: sectionListHeading[key], programmes: programmesInSection(key), link: key }))
+      : isSubjectHub(section)
+        ? [{ key: section, heading: `${trainingHubs[section].label} programmes`, programmes: programmesForSubject(section) }]
+        : [{ key: section, heading: sectionListHeading[section], programmes: programmesInSection(section) }];
   return (
     <div className="bg-surface-page">
       <Hero
         trail={trail}
-        kicker={audience ? audienceLabel[audience] : "Training · Nigeria"}
+        kicker={section ? sectionLabel[section] : "Training · Nigeria"}
         h1={hub.h1}
         summary={hub.heroSummary}
         primaryLabel={audience === "corporate" ? "Request a training proposal" : audience ? "Enquire now" : undefined}
@@ -198,23 +233,23 @@ export function TrainingHubTemplate({ hub, trail }: { hub: TrainingHubContent; t
         </aside>
       </section>
 
-      {(audience ? [audience] : (["corporate", "professional"] as const)).map((group) => (
-        <section key={group} aria-labelledby={`programmes-${group}`} className="px-8 pb-10 sm:px-10 lg:px-14 lg:pb-14">
+      {groups.map((group) => (
+        <section key={group.key} aria-labelledby={`programmes-${group.key}`} className="px-8 pb-10 sm:px-10 lg:px-14 lg:pb-14">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id={`programmes-${group}`} className="font-display text-h2 font-bold text-navy">
-              {group === "corporate" ? "Programmes for organisations" : "Exam preparation for professionals"}
+            <h2 id={`programmes-${group.key}`} className="font-display text-h2 font-bold text-navy">
+              {group.heading}
             </h2>
-            {!audience && (
+            {group.link && (
               <Link
-                href={trainingHubs[group].path}
+                href={trainingHubs[group.link].path}
                 className="text-caption font-bold uppercase tracking-widest text-gold-ink underline-offset-4 hover:underline"
               >
-                {group === "corporate" ? "About corporate training" : "About exam preparation"}
+                {sectionLinkLabel[group.link]}
               </Link>
             )}
           </div>
           <div className="mt-6">
-            <ProgrammeList audience={group} />
+            <ProgrammeList programmes={group.programmes} />
           </div>
         </section>
       ))}
@@ -224,7 +259,13 @@ export function TrainingHubTemplate({ hub, trail }: { hub: TrainingHubContent; t
       {audience && (
         <EnquirySection
           audience={audience}
-          heading={audience === "corporate" ? "Tell us what your teams need" : "Tell us which exam you're preparing for"}
+          heading={
+            audience === "corporate"
+              ? "Tell us what your teams need"
+              : section === "professional"
+                ? "Tell us which exam you're preparing for"
+                : "Tell us which programme interests you"
+          }
           intro={
             audience === "corporate"
               ? "We'll arrange a short consultation, then send a proposal. There's no commitment until you accept it."
@@ -255,6 +296,14 @@ export function TrainingProgrammeTemplate({
   trail: RouteRecord[];
 }) {
   const isCorporate = programme.audience === "corporate";
+  const kind: ProgrammeKind = isCorporate ? "corporate" : content.exam ? "exam" : "course";
+  const section = programmeSection(programme);
+  const related =
+    kind === "corporate"
+      ? { heading: "Other programmes for organisations", programmes: programmesInSection("corporate") }
+      : programme.subject
+        ? { heading: `Other ${trainingHubs[programme.subject].label.toLowerCase()} programmes`, programmes: programmesForSubject(programme.subject) }
+        : { heading: "Other exam preparation", programmes: programmesInSection("professional") };
   const relatedServices = content.relatedServiceSlugs
     .map((slug) => getService(slug))
     .filter((service): service is NonNullable<typeof service> => Boolean(service));
@@ -263,7 +312,7 @@ export function TrainingProgrammeTemplate({
     <div className="bg-surface-page">
       <Hero
         trail={trail}
-        kicker={audienceLabel[programme.audience]}
+        kicker={sectionLabel[section]}
         h1={content.h1}
         summary={content.heroSummary}
         primaryLabel={isCorporate ? "Request a training proposal" : "Enquire about this programme"}
@@ -311,9 +360,9 @@ export function TrainingProgrammeTemplate({
 
       <section aria-labelledby="covers" className="px-8 pb-10 sm:px-10 lg:px-14 lg:pb-14">
         <RevealHeading>
-          <SectionKicker tone="light">{isCorporate ? "What the programme covers" : "What preparation covers"}</SectionKicker>
+          <SectionKicker tone="light">{{ corporate: "What the programme covers", exam: "What preparation covers", course: "What the course covers" }[kind]}</SectionKicker>
           <h2 id="covers" className="mt-4 font-display text-h2 font-bold text-navy">
-            {isCorporate ? "Built around the skills your teams use" : "Content and exam technique together"}
+            {{ corporate: "Built around the skills your teams use", exam: "Content and exam technique together", course: "Practical skills you can use at work" }[kind]}
           </h2>
         </RevealHeading>
         <div className="mt-8">
@@ -366,7 +415,7 @@ export function TrainingProgrammeTemplate({
         <RevealHeading>
           <SectionKicker tone="light">How it works</SectionKicker>
           <h2 id="approach" className="mt-4 font-display text-h2 font-bold text-navy">
-            {isCorporate ? "From needs assessment to follow-up" : "From first conversation to exam day"}
+            {{ corporate: "From needs assessment to follow-up", exam: "From first conversation to exam day", course: "From first conversation to using it at work" }[kind]}
           </h2>
         </RevealHeading>
         <ol className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -395,10 +444,10 @@ export function TrainingProgrammeTemplate({
 
       <section aria-labelledby="related" className="border-t border-border-subtle p-8 sm:p-10 lg:p-14">
         <h2 id="related" className="font-display text-h3 font-bold text-navy">
-          {isCorporate ? "Other programmes for organisations" : "Other exam preparation"}
+          {related.heading}
         </h2>
         <div className="mt-6">
-          <ProgrammeList audience={programme.audience} excludeSlug={programme.slug} />
+          <ProgrammeList programmes={related.programmes} excludeSlug={programme.slug} />
         </div>
         {relatedServices.length > 0 && (
           <>

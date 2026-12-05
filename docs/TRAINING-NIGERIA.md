@@ -33,6 +33,35 @@ outstanding and should be worked through with Apex HR.
 | PMP Exam Preparation | `/ng/training/professional/pmp-exam-preparation/` |
 | PRINCE2 Exam Preparation | `/ng/training/professional/prince2-exam-preparation/` |
 
+## Wave 2 pages (December 2026)
+
+The wider programme range from the Alta and Ace playbook, added on the same
+rules (exam preparation only, enquiry-only, no fees or dates). Two subject hubs
+list every programme on their subject, including the related exam preparation.
+
+| Page | URL |
+| --- | --- |
+| Project management hub | `/ng/training/project-management/` |
+| Business analysis hub | `/ng/training/business-analysis/` |
+| CAPM Exam Preparation | `/ng/training/professional/capm-exam-preparation/` |
+| ECBA Exam Preparation | `/ng/training/professional/ecba-exam-preparation/` |
+| CCBA Exam Preparation | `/ng/training/professional/ccba-exam-preparation/` |
+| CBAP Exam Preparation | `/ng/training/professional/cbap-exam-preparation/` |
+| Practical Project Management Bootcamp | `/ng/training/project-management/practical-project-management-bootcamp/` |
+| Agile Project Management | `/ng/training/project-management/agile-project-management/` |
+| Project Management for Oil & Gas | `/ng/training/project-management/project-management-for-oil-and-gas/` |
+| Project Management for Finance & Insurance | `/ng/training/project-management/project-management-for-finance-and-insurance/` |
+| Project Management for Tech & Start-ups | `/ng/training/project-management/project-management-for-tech-and-start-ups/` |
+| Practical Business Analysis & Process Modelling | `/ng/training/business-analysis/practical-business-analysis/` |
+| Compliance Training | `/ng/training/corporate/compliance-training/` |
+| Digital Transformation Training | `/ng/training/corporate/digital-transformation-training/` |
+| Soft Skills Training | `/ng/training/corporate/soft-skills-training/` |
+| Custom Training Programmes | `/ng/training/corporate/custom-training-programmes/` |
+
+Legal review needed before relying on: Compliance Training and Project
+Management for Oil & Gas (local content). PMI and IIBA eligibility rules are
+described without figures; check them against the bodies' sites.
+
 ## Where things live
 
 - Page list and the publish switch: `src/config/training.ts` (`TRAINING_READY_TO_INDEX`)

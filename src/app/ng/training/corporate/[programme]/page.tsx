@@ -1,6 +1,6 @@
 import { TrainingProgrammePage, trainingProgrammeMetadata, trainingProgrammeStaticParams } from "@/lib/training-route";
 
-const AUDIENCE = "corporate";
+const SECTION = "corporate";
 
 interface PageProps {
   params: Promise<{ programme: string }>;
@@ -9,15 +9,15 @@ interface PageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return trainingProgrammeStaticParams(AUDIENCE);
+  return trainingProgrammeStaticParams(SECTION);
 }
 
 export async function generateMetadata({ params }: PageProps) {
   const { programme } = await params;
-  return trainingProgrammeMetadata(AUDIENCE, programme);
+  return trainingProgrammeMetadata(SECTION, programme);
 }
 
 export default async function Page({ params }: PageProps) {
   const { programme } = await params;
-  return <TrainingProgrammePage audience={AUDIENCE} slug={programme} />;
+  return <TrainingProgrammePage section={SECTION} slug={programme} />;
 }

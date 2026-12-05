@@ -169,7 +169,7 @@ describe("sitemap data — WordPress article entries", () => {
     // the /privacy-policy/ and /partnership/ pages) — see
     // tests/unit/final-consolidated-seo-phase.test.tsx for the authoritative
     // count assertion.
-    expect(entries.length).toBe(199);
+    expect(entries.length).toBe(215);
   });
 
   it("handles an empty WordPress response gracefully", async () => {

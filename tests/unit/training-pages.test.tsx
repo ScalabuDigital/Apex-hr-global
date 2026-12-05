@@ -2,7 +2,9 @@ import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
   TRAINING_READY_TO_INDEX,
-  programmesFor,
+  programmeSection,
+  programmesForSubject,
+  programmesInSection,
   trainingHubs,
   trainingProgrammePath,
   trainingProgrammes,
@@ -30,31 +32,57 @@ function sentences(text: string): string[] {
 }
 
 describe("Nigeria training pages", () => {
-  it("has copy for every approved Wave 1 page and nothing else", () => {
-    expect(programmesFor("corporate").map((p) => p.slug)).toEqual([
+  it("has copy for every approved page and nothing else", () => {
+    expect(programmesInSection("corporate").map((p) => p.slug)).toEqual([
       "leadership-and-management",
       "hr-management",
       "project-management",
       "excel-and-power-bi",
+      "compliance-training",
+      "digital-transformation-training",
+      "soft-skills-training",
+      "custom-training-programmes",
     ]);
-    expect(programmesFor("professional").map((p) => p.slug)).toEqual([
+    expect(programmesInSection("professional").map((p) => p.slug)).toEqual([
       "shrm-exam-preparation",
       "acca-exam-preparation",
       "cima-exam-preparation",
       "pmp-exam-preparation",
       "prince2-exam-preparation",
+      "capm-exam-preparation",
+      "ecba-exam-preparation",
+      "ccba-exam-preparation",
+      "cbap-exam-preparation",
     ]);
+    expect(programmesInSection("project-management").map((p) => p.slug)).toEqual([
+      "practical-project-management-bootcamp",
+      "agile-project-management",
+      "project-management-for-oil-and-gas",
+      "project-management-for-finance-and-insurance",
+      "project-management-for-tech-and-start-ups",
+    ]);
+    expect(programmesInSection("business-analysis").map((p) => p.slug)).toEqual(["practical-business-analysis"]);
     expect(trainingProgrammeContent.map((c) => c.slug).sort()).toEqual(trainingProgrammes.map((p) => p.slug).sort());
     for (const programme of trainingProgrammes) {
       expect(getTrainingProgrammeContent(programme.slug)?.audience).toBe(programme.audience);
     }
-    expect(trainingHubContent.map((hub) => hub.id)).toEqual(["all", "corporate", "professional"]);
+    expect(trainingHubContent.map((hub) => hub.id)).toEqual(["all", "corporate", "professional", "project-management", "business-analysis"]);
   });
 
-  it("gives every exam page an awarding body, and no corporate page one", () => {
-    for (const content of trainingProgrammeContent) {
-      expect(Boolean(content.exam)).toBe(content.audience === "professional");
+  it("gives exam pages, and only exam pages, an awarding body", () => {
+    for (const programme of trainingProgrammes) {
+      const content = getTrainingProgrammeContent(programme.slug)!;
+      expect(Boolean(content.exam), programme.slug).toBe(programmeSection(programme) === "professional");
     }
+  });
+
+  it("lists each subject's exam preparation and courses on its subject hub", () => {
+    expect(programmesForSubject("project-management").map((p) => p.slug)).toEqual(
+      expect.arrayContaining(["pmp-exam-preparation", "prince2-exam-preparation", "capm-exam-preparation", "agile-project-management"]),
+    );
+    expect(programmesForSubject("business-analysis").map((p) => p.slug)).toEqual(
+      expect.arrayContaining(["ecba-exam-preparation", "ccba-exam-preparation", "cbap-exam-preparation", "practical-business-analysis"]),
+    );
   });
 
   it("never claims accreditation, approval, official status, guarantees or pass rates", () => {
@@ -114,7 +142,12 @@ describe("Nigeria training pages", () => {
     for (const hub of trainingHubContent) {
       const html = renderToString(<TrainingHubTemplate hub={hub} trail={[]} />);
       expect(html.match(/<h1/g)).toHaveLength(1);
-      const programmes = hub.id === "all" ? trainingProgrammes : programmesFor(hub.id);
+      const programmes =
+        hub.id === "all"
+          ? trainingProgrammes
+          : hub.id === "project-management" || hub.id === "business-analysis"
+            ? programmesForSubject(hub.id)
+            : programmesInSection(hub.id);
       for (const programme of programmes) {
         expect(html).toContain(`href="${trainingProgrammePath(programme).slice(0, -1)}"`);
       }
@@ -124,7 +157,7 @@ describe("Nigeria training pages", () => {
   describe("while the pages are drafts", () => {
     it.runIf(!TRAINING_READY_TO_INDEX)("keeps every training page noindex and out of the sitemap", () => {
       const entries = contentManifest.filter((entry) => entry.pageType === "training");
-      expect(entries).toHaveLength(12);
+      expect(entries).toHaveLength(28);
       expect(entries.every((entry) => !entry.indexable)).toBe(true);
       expect(entries.every((entry) => entry.contentStatus === "ai-draft")).toBe(true);
 
@@ -150,7 +183,7 @@ describe("Nigeria training pages", () => {
 
     it.runIf(TRAINING_READY_TO_INDEX)("lists every training page in the sitemap and indexes it", () => {
       const entries = contentManifest.filter((entry) => entry.pageType === "training");
-      expect(entries).toHaveLength(12);
+      expect(entries).toHaveLength(28);
       expect(entries.every((entry) => entry.indexable && entry.routeStatus === "confirmed")).toBe(true);
 
       const sitemapUrls = Object.values(getLocalSitemapGroups()).flat().map((entry) => entry.loc);

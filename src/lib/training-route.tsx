@@ -5,11 +5,12 @@ import {
   TRAINING_COUNTRY_CODE,
   TRAINING_READY_TO_INDEX,
   getTrainingProgramme,
-  programmesFor,
+  programmeSection,
+  programmesInSection,
   trainingHubs,
   trainingProgrammePath,
   trainingProgrammeRoute,
-  type TrainingAudience,
+  type TrainingSection,
 } from "@/config/training";
 import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";
 import { TrainingHubTemplate, TrainingProgrammeTemplate } from "@/components/templates/training-templates";
@@ -24,7 +25,7 @@ import type { RouteRecord } from "@/types/route";
  * while `TRAINING_READY_TO_INDEX` is false; FAQPage schema is only emitted
  * once they are indexable, per getFaqPageJsonLd's own rule.
  */
-type HubId = "all" | TrainingAudience;
+type HubId = "all" | TrainingSection;
 
 function countryRoute(): RouteRecord {
   const country = getLocationByCountryCode(TRAINING_COUNTRY_CODE);
@@ -63,19 +64,19 @@ export function TrainingHubPage({ id }: { id: HubId }) {
   );
 }
 
-export function trainingProgrammeStaticParams(audience: TrainingAudience) {
-  return programmesFor(audience).map((programme) => ({ programme: programme.slug }));
+export function trainingProgrammeStaticParams(section: TrainingSection) {
+  return programmesInSection(section).map((programme) => ({ programme: programme.slug }));
 }
 
-function resolveProgramme(audience: TrainingAudience, slug: string) {
-  const programme = getTrainingProgramme(audience, slug);
+function resolveProgramme(section: TrainingSection, slug: string) {
+  const programme = getTrainingProgramme(section, slug);
   const content = programme ? getTrainingProgrammeContent(slug) : undefined;
-  return programme && content?.audience === audience ? { programme, content } : undefined;
+  return programme && content?.audience === programme.audience ? { programme, content } : undefined;
 }
 
-export function trainingProgrammeMetadata(audience: TrainingAudience, slug: string): Metadata {
-  const resolved = resolveProgramme(audience, slug);
-  if (!resolved) return buildMetadata({ title: "Not found", path: `${trainingHubs[audience].path}${slug}/`, index: false });
+export function trainingProgrammeMetadata(section: TrainingSection, slug: string): Metadata {
+  const resolved = resolveProgramme(section, slug);
+  if (!resolved) return buildMetadata({ title: "Not found", path: `${trainingHubs[section].path}${slug}/`, index: false });
   return buildMetadata({
     title: resolved.content.metaTitle,
     description: resolved.content.metaDescription,
@@ -84,11 +85,11 @@ export function trainingProgrammeMetadata(audience: TrainingAudience, slug: stri
   });
 }
 
-export function TrainingProgrammePage({ audience, slug }: { audience: TrainingAudience; slug: string }) {
-  const resolved = resolveProgramme(audience, slug);
+export function TrainingProgrammePage({ section, slug }: { section: TrainingSection; slug: string }) {
+  const resolved = resolveProgramme(section, slug);
   if (!resolved) notFound();
   const { programme, content } = resolved;
-  const trail = [...hubTrail(audience), trainingProgrammeRoute(programme)];
+  const trail = [...hubTrail(programmeSection(programme)), trainingProgrammeRoute(programme)];
   const jsonLd = [
     getServiceJsonLd({
       name: content.h1,
