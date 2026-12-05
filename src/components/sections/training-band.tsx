@@ -17,7 +17,7 @@ export function TrainingBand({ countryCode }: { countryCode: string }) {
         Corporate training and professional exam preparation
       </h2>
       <p className="mt-4 max-w-2xl text-body-lg text-text-secondary">
-        Practical programmes for managers and teams, and tutor-led preparation for SHRM, ACCA, CIMA, PMP and PRINCE2 exams.
+        Practical programmes for managers and teams, project management and business analysis courses, and tutor-led preparation for PMP, PRINCE2, CBAP, ACCA, CIMA and SHRM exams.
       </p>
       <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
         {(["corporate", "professional"] as const).map((id) => (

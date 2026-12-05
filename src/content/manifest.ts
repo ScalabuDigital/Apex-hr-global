@@ -19,7 +19,7 @@ import {
   talentPoolPageContent,
 } from "@/content/supporting-pages-data";
 import { privacyPolicyLead } from "@/content/privacy-policy-data";
-import { trainingHubs, trainingProgrammePath, trainingProgrammes } from "@/config/training";
+import { TRAINING_SECTIONS, programmeSection, trainingHubs, trainingProgrammePath, trainingProgrammes } from "@/config/training";
 import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";
 import {
   CASE_STUDY_ROUTE_STATUS,
@@ -637,7 +637,7 @@ function buildManifest(): ContentManifestEntry[] {
   });
 
   // Nigeria training pages (Wave 1) — src/config/training.ts.
-  for (const id of ["all", "corporate", "professional"] as const) {
+  for (const id of ["all", ...TRAINING_SECTIONS] as const) {
     const hub = getTrainingHubContent(id);
     const route = trainingHubs[id];
     entries.push({
@@ -649,14 +649,14 @@ function buildManifest(): ContentManifestEntry[] {
       indexable: route.readyToIndex,
       contentStatus: "ai-draft",
       reviewStatus: "stakeholder-review-required",
-      primaryAudience: id === "corporate" ? "employer" : id === "professional" ? "candidate" : "general",
+      primaryAudience: id === "corporate" ? "employer" : id === "all" ? "general" : "candidate",
       primaryIntent: "Route Nigerian organisations and professionals to the right training",
       primaryKeyword: hub.primaryKeyword,
       metaTitle: hub.metaTitle,
       metaDescription: hub.metaDescription,
       h1: hub.h1,
       parent: id === "all" ? "/ng/" : trainingHubs.all.path,
-      legalReviewRequired: id !== "professional",
+      legalReviewRequired: id === "all" || id === "corporate",
     });
   }
   for (const programme of trainingProgrammes) {
@@ -668,7 +668,7 @@ function buildManifest(): ContentManifestEntry[] {
       slug: programme.slug,
       canonicalPath: trainingProgrammePath(programme),
       routeStatus: "confirmed",
-      indexable: trainingHubs[programme.audience].readyToIndex,
+      indexable: trainingHubs[programmeSection(programme)].readyToIndex,
       contentStatus: "ai-draft",
       reviewStatus: "stakeholder-review-required",
       primaryAudience: programme.audience === "corporate" ? "employer" : "candidate",
@@ -680,7 +680,7 @@ function buildManifest(): ContentManifestEntry[] {
       metaTitle: content.metaTitle,
       metaDescription: content.metaDescription,
       h1: content.h1,
-      parent: trainingHubs[programme.audience].path,
+      parent: trainingHubs[programmeSection(programme)].path,
       legalReviewRequired: content.legalReviewRequired,
     });
   }

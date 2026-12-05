@@ -1,5 +1,5 @@
 import type { ContentFaqItem } from "@/types/content";
-import type { TrainingAudience } from "@/config/training";
+import type { TrainingAudience, TrainingSection } from "@/config/training";
 
 /**
  * Copy for the Nigeria training pages (see src/config/training.ts and
@@ -54,7 +54,7 @@ export interface TrainingProgrammeContent {
 }
 
 export interface TrainingHubContent {
-  id: "all" | TrainingAudience;
+  id: "all" | TrainingSection;
   metaTitle: string;
   metaDescription: string;
   h1: string;
@@ -120,6 +120,25 @@ const examApproach: TrainingPoint[] = [
   },
 ];
 
+const courseApproach: TrainingPoint[] = [
+  {
+    title: "Check the fit",
+    detail: "A short conversation about your role, your experience and what you want to be able to do after the course.",
+  },
+  {
+    title: "Agree the format",
+    detail: "We confirm the format, schedule and what's included before you commit.",
+  },
+  {
+    title: "Learn by doing",
+    detail: "Sessions are built around exercises, templates and realistic project or business scenarios.",
+  },
+  {
+    title: "Use it at work",
+    detail: "The course ends with a plan for applying what you learned in your current or next role.",
+  },
+];
+
 export const trainingHubContent: TrainingHubContent[] = [
   {
     id: "all",
@@ -132,7 +151,7 @@ export const trainingHubContent: TrainingHubContent[] = [
     primaryKeyword: "training in Nigeria",
     intro: [
       "Organisations come to Apex HR when a team needs new skills: managers who have been promoted without support, HR responsibilities spread across line managers, projects that keep slipping, or reporting that still lives in spreadsheets nobody trusts.",
-      "Professionals come to us for structured preparation towards qualifications such as SHRM, ACCA, CIMA, PMP and PRINCE2. We prepare you for the exam; the qualification itself is awarded by its own professional body.",
+      "Professionals come to us for structured preparation towards qualifications such as SHRM, ACCA, CIMA, PMP, PRINCE2, CAPM and IIBA's business analysis certifications, and for practical project management and business analysis courses. We prepare you for the exam; the qualification itself is awarded by its own professional body.",
     ],
     points: [
       {
@@ -159,7 +178,7 @@ export const trainingHubContent: TrainingHubContent[] = [
         id: "ng-training-awarding",
         question: "Does Apex HR award qualifications?",
         answer:
-          "No. Apex HR prepares candidates for exams set by bodies such as SHRM, ACCA, CIMA, PMI and PeopleCert. Those bodies set the rules, run the exams and award the qualifications.",
+          "No. Apex HR prepares candidates for exams set by bodies such as SHRM, ACCA, CIMA, PMI, PeopleCert and IIBA. Those bodies set the rules, run the exams and award the qualifications.",
       },
       {
         id: "ng-training-where",
@@ -179,7 +198,7 @@ export const trainingHubContent: TrainingHubContent[] = [
     id: "corporate",
     metaTitle: "Corporate Training in Nigeria | Staff & Leadership Training",
     metaDescription:
-      "In-house and online corporate training for organisations in Nigeria: leadership, HR management, project management and Excel & Power BI. Request a training proposal.",
+      "In-house and online corporate training for organisations in Nigeria: leadership, HR, project management, compliance, digital and soft skills. Request a training proposal.",
     h1: "Corporate training for organisations in Nigeria",
     heroSummary:
       "Practical programmes for managers and teams, designed around your organisation and delivered in-house, at a venue or online.",
@@ -222,9 +241,9 @@ export const trainingHubContent: TrainingHubContent[] = [
   },
   {
     id: "professional",
-    metaTitle: "Professional Exam Preparation in Nigeria | SHRM, ACCA, CIMA, PMP, PRINCE2",
+    metaTitle: "Professional Exam Preparation in Nigeria | PMP, CBAP, ACCA & More",
     metaDescription:
-      "Tutor-led exam preparation in Nigeria for SHRM, ACCA, CIMA, PMP and PRINCE2. Apex HR is an independent provider; awarding bodies run the exams.",
+      "Tutor-led exam preparation in Nigeria for PMP, PRINCE2, CAPM, CBAP, CCBA, ECBA, ACCA, CIMA and SHRM. Apex HR is independent; awarding bodies run the exams.",
     h1: "Professional exam preparation in Nigeria",
     heroSummary:
       "Structured, tutor-led preparation for international professional exams, planned around your job.",
@@ -249,7 +268,7 @@ export const trainingHubContent: TrainingHubContent[] = [
         id: "ng-professional-choose",
         question: "Which qualification should I choose?",
         answer:
-          "It depends on your field and where you want your career to go: SHRM for HR, ACCA or CIMA for accounting and finance, PMP or PRINCE2 for project management. We're happy to talk it through.",
+          "It depends on your field and where you want your career to go: SHRM for HR, ACCA or CIMA for accounting and finance, PMP, PRINCE2 or CAPM for project management, and ECBA, CCBA or CBAP for business analysis. We're happy to talk it through.",
       },
       {
         id: "ng-professional-format",
@@ -262,6 +281,91 @@ export const trainingHubContent: TrainingHubContent[] = [
         question: "Do you guarantee a pass?",
         answer:
           "No provider can. Results depend on your preparation and on the exam itself. We focus on a realistic plan and on exam technique.",
+      },
+    ],
+  },
+  {
+    id: "project-management",
+    metaTitle: "Project Management Training in Nigeria | PMP, PRINCE2, CAPM & Courses",
+    metaDescription:
+      "Project management training in Nigeria: PMP, PRINCE2 and CAPM exam preparation plus practical, agile and industry courses. Find the right programme for you.",
+    h1: "Project management training in Nigeria",
+    heroSummary:
+      "Exam preparation for PMP, PRINCE2 and CAPM, plus practical, agile and industry-focused courses for people who run projects.",
+    primaryKeyword: "project management training Nigeria",
+    intro: [
+      "Projects drive change in every Nigerian industry, from oil and gas to banking and technology. Employers want people who can plan, deliver and report on them reliably.",
+      "Choose exam preparation if you want an international certificate, or a practical course if you want hands-on skills for your role. Many people do both.",
+    ],
+    points: [
+      { title: "Certificates", detail: "Preparation for PMP, PRINCE2 and CAPM, with the exam booked directly with PMI or PeopleCert." },
+      { title: "Practical courses", detail: "A hands-on bootcamp and agile delivery training." },
+      { title: "Industry focus", detail: "Courses for oil and gas, finance and insurance, and tech." },
+    ],
+    faqs: [
+      {
+        id: "ng-pm-hub-start",
+        question: "Where should I start in project management?",
+        answer:
+          "If you are new to projects, CAPM preparation or the practical bootcamp. If you already manage projects, PMP or PRINCE2. We can talk it through.",
+      },
+      {
+        id: "ng-pm-hub-course-vs-exam",
+        question: "What is the difference between a course and exam preparation?",
+        answer:
+          "Exam preparation gets you ready for a certificate set by PMI or PeopleCert. Courses build practical skills and do not include an external exam.",
+      },
+      {
+        id: "ng-pm-hub-industry",
+        question: "Do you offer industry-specific project management training?",
+        answer: "Yes: for oil and gas, finance and insurance, and tech and start-ups.",
+      },
+      {
+        id: "ng-pm-hub-teams",
+        question: "Can organisations book this for their teams?",
+        answer: "Yes. See Project Management Training for Teams, or request a training proposal.",
+      },
+    ],
+  },
+  {
+    id: "business-analysis",
+    metaTitle: "Business Analysis Training in Nigeria | ECBA, CCBA, CBAP & Course",
+    metaDescription:
+      "Business analysis training in Nigeria: ECBA, CCBA and CBAP exam preparation plus a practical requirements and BPMN course. Find the right level for you.",
+    h1: "Business analysis training in Nigeria",
+    heroSummary:
+      "Exam preparation for IIBA's ECBA, CCBA and CBAP certifications, plus a practical course in requirements and process modelling.",
+    primaryKeyword: "business analysis training Nigeria",
+    intro: [
+      "Business analysts connect what a business needs with the solutions it builds or buys. Banks, telecoms firms and technology companies in Nigeria rely on them for almost every change.",
+      "IIBA's three certifications match three stages of a career, and the practical course builds the day-to-day skills employers look for.",
+    ],
+    points: [
+      { title: "Three certification levels", detail: "ECBA for newcomers, CCBA with some experience, CBAP for experienced analysts." },
+      { title: "Practical skills", detail: "Requirements, user stories and BPMN process modelling." },
+      { title: "Clear about our role", detail: "Independent preparation, with the exam booked directly with IIBA." },
+    ],
+    faqs: [
+      {
+        id: "ng-ba-hub-level",
+        question: "Which business analysis certification should I take?",
+        answer:
+          "ECBA suits people new to the field, CCBA those with some experience and CBAP experienced analysts. IIBA sets the requirements for each; check its current rules.",
+      },
+      {
+        id: "ng-ba-hub-course",
+        question: "Do I need a certificate to work as a business analyst?",
+        answer: "Not always. Many employers value practical skills as much as certificates, which is why we offer a practical course as well.",
+      },
+      {
+        id: "ng-ba-hub-switch",
+        question: "Can I move into business analysis from another role?",
+        answer: "Yes. Many analysts come from operations, customer service, IT support or finance. The practical course and ECBA preparation are good starting points.",
+      },
+      {
+        id: "ng-ba-hub-format",
+        question: "Is training online or in person?",
+        answer: "We confirm the available formats for each programme when you enquire.",
       },
     ],
   },
@@ -881,6 +985,861 @@ export const trainingProgrammeContent: TrainingProgrammeContent[] = [
         id: "ng-prince2-edition",
         question: "Which edition of PRINCE2 do you prepare for?",
         answer: "We prepare for the edition currently examined by PeopleCert, and confirm this when you enquire.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "capm-exam-preparation",
+    audience: "professional",
+    metaTitle: "CAPM Exam Preparation in Nigeria | Entry-Level Project Management",
+    metaDescription:
+      "CAPM exam preparation in Nigeria for people starting a project management career. Apex HR is an independent provider, not affiliated with PMI. Enquire today.",
+    h1: "CAPM Exam Preparation in Nigeria",
+    heroSummary:
+      "Preparation for the Certified Associate in Project Management (CAPM) exam, the entry-level step before PMP.",
+    primaryKeyword: "CAPM certification Nigeria",
+    challengeHeading: "A recognised first step into project management",
+    challenge: [
+      "Many people who want a project career in Nigeria do not yet have the project experience PMP asks for. CAPM is PMI's entry-level certification, designed for exactly that stage.",
+      "It tests your grasp of project management fundamentals, agile and business analysis basics, so preparation focuses on building a clear foundation rather than memorising terms.",
+    ],
+    whoFor: [
+      "Graduates starting a project career",
+      "Project coordinators and assistants",
+      "Professionals moving into project roles",
+      "Team members who want a recognised foundation before PMP",
+    ],
+    covers: [
+      { title: "Project fundamentals", detail: "Life cycles, roles, scope, schedule, cost and risk basics." },
+      { title: "Predictive and agile approaches", detail: "When each fits and how hybrid delivery works." },
+      { title: "Business analysis basics", detail: "Gathering and managing requirements." },
+      { title: "Exam practice", detail: "Question styles and time management." },
+    ],
+    outcomes: [
+      "A clear understanding of project management fundamentals",
+      "A realistic study plan for the CAPM exam",
+      "A foundation to build on towards PMP later",
+    ],
+    approach: examApproach,
+    exam: {
+      awardingBody: "PMI (the Project Management Institute)",
+      structure:
+        "CAPM is PMI's entry-level project management certification. PMI sets the education and project management education it requires before you can apply.",
+      registration: "You apply to PMI, pay exam fees and schedule your exam with PMI directly.",
+      checkCurrentRules: "Check PMI's website for current eligibility, the exam content outline and fees.",
+    },
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-capm-vs-pmp",
+        question: "Should I take CAPM or PMP?",
+        answer:
+          "CAPM suits people at the start of a project career; PMP is for experienced project managers. PMI sets the eligibility for each, so check its current rules. We can help you decide.",
+      },
+      {
+        id: "ng-capm-experience",
+        question: "Do I need project experience for CAPM?",
+        answer: "PMI does not ask for the project experience PMP needs, but it does set education requirements. Check PMI's current eligibility before applying.",
+      },
+      {
+        id: "ng-capm-affiliation",
+        question: "Is Apex HR a PMI Authorized Training Partner?",
+        answer: "No. Apex HR is an independent training provider and is not affiliated with or endorsed by PMI.",
+      },
+      {
+        id: "ng-capm-register",
+        question: "Who books my CAPM exam?",
+        answer: "You apply and book with PMI directly. We explain the steps.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "ecba-exam-preparation",
+    audience: "professional",
+    metaTitle: "ECBA Exam Preparation in Nigeria | Entry-Level Business Analysis",
+    metaDescription:
+      "ECBA exam preparation in Nigeria for people starting in business analysis. Apex HR is an independent provider, not affiliated with IIBA. Enquire today.",
+    h1: "ECBA Exam Preparation in Nigeria",
+    heroSummary:
+      "Preparation for IIBA's Entry Certificate in Business Analysis (ECBA), the first step into a business analysis career.",
+    primaryKeyword: "ECBA training Nigeria",
+    challengeHeading: "A structured way into business analysis",
+    challenge: [
+      "Business analysts help banks, telecoms firms and technology companies turn business needs into workable solutions. Many people move into the role from operations, customer service or IT support.",
+      "ECBA shows you understand the core of business analysis practice, and preparing for it gives you a working vocabulary for your first analyst role.",
+    ],
+    whoFor: [
+      "Graduates interested in business analysis",
+      "Professionals moving into analyst roles",
+      "Product, operations and IT staff who work with analysts",
+      "Anyone planning a path towards CCBA or CBAP",
+    ],
+    covers: [
+      { title: "Business analysis foundations", detail: "The analyst's role, key concepts and the core knowledge areas." },
+      { title: "Requirements", detail: "Eliciting, analysing and managing requirements." },
+      { title: "Techniques", detail: "Common techniques such as process modelling and user stories." },
+      { title: "Exam practice", detail: "Question styles and time management." },
+    ],
+    outcomes: [
+      "A clear grasp of business analysis fundamentals",
+      "A study plan for the ECBA exam",
+      "A foundation for later IIBA levels",
+    ],
+    approach: examApproach,
+    exam: {
+      awardingBody: "IIBA (the International Institute of Business Analysis)",
+      structure:
+        "ECBA is IIBA's entry-level business analysis certification. IIBA sets the professional development it requires before you can sit the exam.",
+      registration: "You apply to IIBA, pay exam fees and book your exam with IIBA directly.",
+      checkCurrentRules: "Check IIBA's website for current eligibility, the exam format and fees.",
+    },
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-ecba-levels",
+        question: "Which IIBA level is right for me?",
+        answer:
+          "ECBA suits people new to business analysis, CCBA those with some experience and CBAP experienced analysts. IIBA sets the requirements for each level, so check its current rules.",
+      },
+      {
+        id: "ng-ecba-experience",
+        question: "Do I need business analysis experience for ECBA?",
+        answer: "ECBA is designed for people new to the field. IIBA sets its professional development requirements; check them before applying.",
+      },
+      {
+        id: "ng-ecba-affiliation",
+        question: "Is Apex HR an IIBA Endorsed Education Provider?",
+        answer: "No. Apex HR is an independent training provider and is not affiliated with or endorsed by IIBA.",
+      },
+      {
+        id: "ng-ecba-register",
+        question: "Who books my ECBA exam?",
+        answer: "You apply and book with IIBA directly. We explain the steps.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "ccba-exam-preparation",
+    audience: "professional",
+    metaTitle: "CCBA Exam Preparation in Nigeria | Business Analysis Certification",
+    metaDescription:
+      "CCBA exam preparation in Nigeria for business analysts with some experience. Apex HR is an independent provider, not affiliated with IIBA. Enquire today.",
+    h1: "CCBA Exam Preparation in Nigeria",
+    heroSummary:
+      "Preparation for IIBA's Certification of Capability in Business Analysis (CCBA), for analysts building on their experience.",
+    primaryKeyword: "CCBA certification Nigeria",
+    challengeHeading: "Turning business analysis experience into a credential",
+    challenge: [
+      "Once you have worked as an analyst for a while, CCBA is a way to show employers your capability against an international standard.",
+      "Its questions are built around realistic scenarios, so preparation means connecting what you already do at work to IIBA's framework.",
+    ],
+    whoFor: [
+      "Business analysts with some years of experience",
+      "Systems, product and process analysts",
+      "Project team members who carry out analysis work",
+      "Analysts planning a path towards CBAP",
+    ],
+    covers: [
+      { title: "The BABOK framework", detail: "IIBA's knowledge areas and how they fit together." },
+      { title: "Applying techniques", detail: "Choosing the right technique for a situation." },
+      { title: "Scenario questions", detail: "Working through case-style questions." },
+      { title: "Exam practice", detail: "Time management and question styles." },
+    ],
+    outcomes: [
+      "A structured view of your own experience against IIBA's framework",
+      "A study plan for the CCBA exam",
+      "Confidence with scenario questions",
+    ],
+    approach: examApproach,
+    exam: {
+      awardingBody: "IIBA (the International Institute of Business Analysis)",
+      structure:
+        "CCBA is IIBA's certification for analysts with some business analysis experience. IIBA sets the work experience and professional development it requires.",
+      registration: "You apply to IIBA, pay exam fees and book your exam with IIBA directly.",
+      checkCurrentRules: "Check IIBA's website for current eligibility, the exam format and fees.",
+    },
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-ccba-eligible",
+        question: "Am I eligible for CCBA?",
+        answer: "IIBA sets eligibility based on your business analysis work experience and professional development. Check its current rules; we can help you understand how they apply to you.",
+      },
+      {
+        id: "ng-ccba-vs-cbap",
+        question: "Should I take CCBA or go straight to CBAP?",
+        answer: "It depends on how much business analysis experience you have. CBAP is aimed at experienced analysts. We can talk it through.",
+      },
+      {
+        id: "ng-ccba-affiliation",
+        question: "Is Apex HR an IIBA Endorsed Education Provider?",
+        answer: "No. Apex HR is an independent training provider and is not affiliated with or endorsed by IIBA.",
+      },
+      {
+        id: "ng-ccba-register",
+        question: "Who books my CCBA exam?",
+        answer: "You apply and book with IIBA directly. We explain the steps.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "cbap-exam-preparation",
+    audience: "professional",
+    metaTitle: "CBAP Exam Preparation in Nigeria | Senior Business Analysis",
+    metaDescription:
+      "CBAP exam preparation in Nigeria for experienced business analysts. Apex HR is an independent provider, not affiliated with IIBA. Enquire about the next intake.",
+    h1: "CBAP Exam Preparation in Nigeria",
+    heroSummary:
+      "Preparation for IIBA's Certified Business Analysis Professional (CBAP) exam, for experienced analysts.",
+    primaryKeyword: "CBAP certification training Nigeria",
+    challengeHeading: "A senior credential for experienced analysts",
+    challenge: [
+      "CBAP is aimed at business analysts with substantial experience who lead analysis work and shape solutions.",
+      "The exam relies heavily on case-based questions, so preparation focuses on judgement across complex situations, not only knowledge of the framework.",
+    ],
+    whoFor: [
+      "Senior and lead business analysts",
+      "Analysts moving into business architecture or product roles",
+      "Consultants who lead requirements work",
+      "Experienced analysts wanting an international credential",
+    ],
+    covers: [
+      { title: "The BABOK framework in depth", detail: "Every knowledge area and its techniques." },
+      { title: "Case-based questions", detail: "Reading long scenarios and choosing the best response." },
+      { title: "Eligibility and application", detail: "Understanding IIBA's requirements and preparing your application." },
+      { title: "Exam practice", detail: "Time management for a long exam." },
+    ],
+    outcomes: [
+      "A clear view of IIBA's eligibility requirements",
+      "A structured study plan",
+      "Confidence with case-based questions",
+    ],
+    approach: examApproach,
+    exam: {
+      awardingBody: "IIBA (the International Institute of Business Analysis)",
+      structure:
+        "CBAP is IIBA's certification for experienced business analysts. IIBA sets substantial work experience and professional development requirements.",
+      registration: "You apply to IIBA, pay exam fees and book your exam with IIBA directly.",
+      checkCurrentRules: "Check IIBA's website for current eligibility, the exam format and fees.",
+    },
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-cbap-eligible",
+        question: "Am I eligible for CBAP?",
+        answer: "IIBA sets eligibility based on your business analysis work experience and professional development. Check its current rules; we can help you understand how they apply to you.",
+      },
+      {
+        id: "ng-cbap-application",
+        question: "Can you help with the CBAP application?",
+        answer: "Yes. We help you understand what IIBA asks for and how to document your experience. IIBA decides on every application.",
+      },
+      {
+        id: "ng-cbap-affiliation",
+        question: "Is Apex HR an IIBA Endorsed Education Provider?",
+        answer: "No. Apex HR is an independent training provider and is not affiliated with or endorsed by IIBA.",
+      },
+      {
+        id: "ng-cbap-register",
+        question: "Who books my CBAP exam?",
+        answer: "You apply and book with IIBA directly. We explain the steps.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "practical-project-management-bootcamp",
+    audience: "professional",
+    metaTitle: "Practical Project Management Bootcamp in Nigeria | Hands-On Course",
+    metaDescription:
+      "A hands-on project management bootcamp in Nigeria: plan, run and report on real projects with practical tools and templates. Enquire about the next intake.",
+    h1: "Practical Project Management Bootcamp in Nigeria",
+    heroSummary:
+      "A hands-on course for people who want to run projects confidently at work, built around real tools and realistic projects rather than exam theory.",
+    primaryKeyword: "practical project management course Nigeria",
+    challengeHeading: "Project skills employers can see you use",
+    challenge: [
+      "A certificate shows what you know; employers also want to see that you can plan a project, keep it on track and report honestly when it slips.",
+      "This bootcamp focuses on doing the work: building plans, managing risks and stakeholders, and producing the documents real projects need.",
+    ],
+    whoFor: [
+      "People moving into project roles",
+      "Coordinators and officers who already run projects informally",
+      "Professionals preparing for PMP or PRINCE2 who want practical experience",
+      "Team leads asked to deliver projects alongside their main job",
+    ],
+    covers: [
+      { title: "Starting a project", detail: "Charters, scope and success measures." },
+      { title: "Planning and scheduling", detail: "Work breakdown, estimates and schedules in common tools." },
+      { title: "Risks and issues", detail: "Risk registers, issue logs and escalation." },
+      { title: "Stakeholders and reporting", detail: "Status reports and stakeholder updates people read." },
+      { title: "Tools", detail: "Templates and the project software teams commonly use." },
+      { title: "Closing well", detail: "Handover, lessons learned and closure." },
+    ],
+    outcomes: [
+      "A set of project templates you can reuse at work",
+      "Practice planning and running a realistic project",
+      "Confidence explaining your project approach in interviews",
+    ],
+    approach: courseApproach,
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-bootcamp-certificate",
+        question: "Does the bootcamp lead to a PMP or PRINCE2 qualification?",
+        answer:
+          "No. It builds practical skills. If you want a formal certificate, see our PMP, PRINCE2 or CAPM exam preparation.",
+      },
+      {
+        id: "ng-bootcamp-experience",
+        question: "Do I need project experience first?",
+        answer: "No. The bootcamp suits beginners and people who already run projects informally.",
+      },
+      {
+        id: "ng-bootcamp-format",
+        question: "Is it online or in person?",
+        answer: "We confirm the available formats and schedule when you enquire.",
+      },
+      {
+        id: "ng-bootcamp-tools",
+        question: "Which tools does it use?",
+        answer: "Common planning and tracking tools, plus templates you keep. We confirm the current tool list when you enquire.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "agile-project-management",
+    audience: "professional",
+    metaTitle: "Agile Project Management Training in Nigeria | Scrum & Hybrid",
+    metaDescription:
+      "Agile project management training in Nigeria: Scrum, Kanban and hybrid delivery in practice, for project and product teams. Enquire about the next intake.",
+    h1: "Agile Project Management Training in Nigeria",
+    heroSummary:
+      "Practical training in agile and hybrid delivery for project managers, product teams and anyone working in iterative projects.",
+    primaryKeyword: "agile project management training Nigeria",
+    challengeHeading: "Agile that works in a real organisation",
+    challenge: [
+      "Banks, telecoms firms and technology companies in Nigeria increasingly run projects in sprints, but many teams adopt the ceremonies without the underlying way of working.",
+      "This course covers how agile delivery actually works, when a hybrid approach fits better, and how to report progress to leaders who expect traditional plans.",
+    ],
+    whoFor: [
+      "Project managers moving from traditional to agile delivery",
+      "Product owners and team leads",
+      "Business analysts working in agile teams",
+      "Managers overseeing agile projects",
+    ],
+    covers: [
+      { title: "Agile principles", detail: "What agile is for, and what it is not." },
+      { title: "Scrum and Kanban", detail: "Roles, events and boards in practice." },
+      { title: "Backlogs and user stories", detail: "Writing, sizing and prioritising work." },
+      { title: "Hybrid delivery", detail: "Combining agile teams with traditional governance." },
+      { title: "Measuring progress", detail: "Velocity, flow and honest reporting." },
+    ],
+    outcomes: [
+      "A working understanding of Scrum, Kanban and hybrid delivery",
+      "Practice writing and prioritising a backlog",
+      "Ways to report agile progress to traditional stakeholders",
+    ],
+    approach: courseApproach,
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-agile-cert",
+        question: "Does this course lead to a Scrum or agile certification?",
+        answer: "No. It is practical training and does not include a certification exam.",
+      },
+      {
+        id: "ng-agile-vs-pmp",
+        question: "Is agile covered in PMP and CAPM preparation?",
+        answer: "Yes, both exams include agile and hybrid approaches. This course goes deeper into using them day to day.",
+      },
+      {
+        id: "ng-agile-teams",
+        question: "Can you run this for our whole team?",
+        answer: "Yes. Organisations can request it as in-house corporate training through a training proposal.",
+      },
+      {
+        id: "ng-agile-format",
+        question: "Is it online or in person?",
+        answer: "We confirm the available formats and schedule when you enquire.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "project-management-for-oil-and-gas",
+    audience: "professional",
+    metaTitle: "Project Management for Oil & Gas in Nigeria | Industry Course",
+    metaDescription:
+      "Project management training for Nigeria's oil and gas and energy sector: planning, contractors, safety and local content in practice. Enquire today.",
+    h1: "Project Management for Oil & Gas in Nigeria",
+    heroSummary:
+      "Project management applied to Nigeria's oil, gas and energy sector, for engineers, contract staff and coordinators moving into project roles.",
+    primaryKeyword: "oil and gas project management training Nigeria",
+    challengeHeading: "Projects where cost, safety and contractors all matter",
+    challenge: [
+      "Oil and gas projects combine large budgets, many contractors, strict safety requirements and Nigerian content obligations. Small planning gaps become expensive quickly.",
+      "This course applies core project management practice to that environment, using examples from upstream, midstream and energy services work.",
+    ],
+    whoFor: [
+      "Engineers moving into project or package management",
+      "Project coordinators and planners in energy companies",
+      "Contractor and service-company staff",
+      "Professionals in Port Harcourt, Lagos and other energy hubs",
+    ],
+    covers: [
+      { title: "Project phases in energy", detail: "From concept and front-end planning to execution and handover." },
+      { title: "Contractors and procurement", detail: "Managing scopes, interfaces and contractor performance." },
+      { title: "Cost and schedule control", detail: "Baselines, change control and progress measurement." },
+      { title: "Safety and risk", detail: "Building safety and risk management into the project plan." },
+      { title: "Nigerian content", detail: "Planning for local content requirements under the Nigerian Oil and Gas Industry Content Development Act." },
+    ],
+    outcomes: [
+      "A practical view of how energy projects are planned and controlled",
+      "Tools for managing contractors and change",
+      "Industry examples to use in your current or next role",
+    ],
+    approach: courseApproach,
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-oilgas-cert",
+        question: "Does this course lead to a qualification?",
+        answer: "No. It is industry-focused practical training. For a formal certificate, see PMP or PRINCE2 preparation.",
+      },
+      {
+        id: "ng-oilgas-local-content",
+        question: "Does it cover local content rules?",
+        answer: "It covers how local content requirements affect project planning, in general terms. It is not legal advice; check current requirements with the regulator or a qualified adviser.",
+      },
+      {
+        id: "ng-oilgas-company",
+        question: "Can you run this for our company?",
+        answer: "Yes. Organisations can request it as in-house training through a training proposal.",
+      },
+      {
+        id: "ng-oilgas-format",
+        question: "Where does training take place?",
+        answer: "We confirm the available formats and locations when you enquire.",
+      },
+    ],
+    legalReviewRequired: true,
+  },
+  {
+    slug: "project-management-for-finance-and-insurance",
+    audience: "professional",
+    metaTitle: "Project Management for Finance & Insurance in Nigeria",
+    metaDescription:
+      "Project management training for Nigerian banks, insurers and fintechs: regulatory projects, technology change and risk in practice. Enquire today.",
+    h1: "Project Management for Finance & Insurance in Nigeria",
+    heroSummary:
+      "Project management applied to banking, insurance and fintech, where regulatory deadlines, technology change and risk all shape delivery.",
+    primaryKeyword: "project management training for banks Nigeria",
+    challengeHeading: "Delivering change in a regulated industry",
+    challenge: [
+      "Banks, insurers and fintechs run constant projects: new products, system upgrades and changes driven by regulators such as the Central Bank of Nigeria and NAICOM.",
+      "This course applies project practice to that setting, with attention to governance, risk and the controls regulated firms work under.",
+    ],
+    whoFor: [
+      "Staff in banks, insurers and fintechs moving into project roles",
+      "Project and change coordinators in financial services",
+      "Business and technology teams delivering regulatory change",
+      "Risk and compliance staff who contribute to projects",
+    ],
+    covers: [
+      { title: "Project governance", detail: "Steering, approvals and documentation regulated firms expect." },
+      { title: "Regulatory projects", detail: "Planning around fixed external deadlines." },
+      { title: "Technology change", detail: "Working with IT teams, vendors and testing." },
+      { title: "Risk and controls", detail: "Building risk management into delivery." },
+      { title: "Reporting", detail: "Status reporting for executives and committees." },
+    ],
+    outcomes: [
+      "A practical approach to projects in a regulated setting",
+      "Tools for governance, risk and reporting",
+      "Industry examples to use in your current or next role",
+    ],
+    approach: courseApproach,
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-finance-cert",
+        question: "Does this course lead to a qualification?",
+        answer: "No. It is industry-focused practical training. For a formal certificate, see PMP or PRINCE2 preparation.",
+      },
+      {
+        id: "ng-finance-regulation",
+        question: "Does it cover specific regulations?",
+        answer: "It covers how regulation shapes project planning, in general terms. It is not regulatory advice; check current rules with the regulator or your compliance team.",
+      },
+      {
+        id: "ng-finance-company",
+        question: "Can you run this for our bank or insurer?",
+        answer: "Yes. Organisations can request it as in-house training through a training proposal.",
+      },
+      {
+        id: "ng-finance-format",
+        question: "Is it online or in person?",
+        answer: "We confirm the available formats and schedule when you enquire.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "project-management-for-tech-and-start-ups",
+    audience: "professional",
+    metaTitle: "Project Management for Tech & Start-ups in Nigeria",
+    metaDescription:
+      "Project management training for Nigerian tech companies and start-ups: agile delivery, product launches and lean planning in practice. Enquire today.",
+    h1: "Project Management for Tech & Start-ups in Nigeria",
+    heroSummary:
+      "Project and delivery skills for technology companies and start-ups, where priorities change fast and teams are small.",
+    primaryKeyword: "tech project management training Nigeria",
+    challengeHeading: "Shipping on time when everything moves fast",
+    challenge: [
+      "Nigeria's tech companies and start-ups move quickly, often with small teams and shifting priorities. Heavy process slows them down; no process leads to missed launches.",
+      "This course covers lightweight, practical delivery: agile planning, product launches and keeping stakeholders and investors informed.",
+    ],
+    whoFor: [
+      "Project and delivery managers in tech companies",
+      "Founders and early team members running delivery",
+      "Product and engineering leads",
+      "Professionals moving into tech project roles",
+    ],
+    covers: [
+      { title: "Lean planning", detail: "Just enough planning for small, fast teams." },
+      { title: "Agile delivery", detail: "Sprints, boards and backlogs in practice." },
+      { title: "Product launches", detail: "Coordinating engineering, marketing and support." },
+      { title: "Working with vendors and partners", detail: "Integrations and external dependencies." },
+      { title: "Stakeholder updates", detail: "Clear reporting to leaders and investors." },
+    ],
+    outcomes: [
+      "A lightweight delivery approach suited to small teams",
+      "Practice planning a product launch",
+      "Ways to keep leaders and investors informed",
+    ],
+    approach: courseApproach,
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-tech-cert",
+        question: "Does this course lead to a qualification?",
+        answer: "No. It is practical training. For a formal certificate, see PMP, PRINCE2 or CAPM preparation.",
+      },
+      {
+        id: "ng-tech-agile",
+        question: "How is this different from the Agile Project Management course?",
+        answer: "This course applies delivery practice to start-ups and tech firms specifically, including launches and investor updates. The Agile course goes deeper into agile methods.",
+      },
+      {
+        id: "ng-tech-company",
+        question: "Can you run this for our team?",
+        answer: "Yes. Organisations can request it as in-house training through a training proposal.",
+      },
+      {
+        id: "ng-tech-format",
+        question: "Is it online or in person?",
+        answer: "We confirm the available formats and schedule when you enquire.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "practical-business-analysis",
+    audience: "professional",
+    metaTitle: "Practical Business Analysis & Process Modelling Course in Nigeria",
+    metaDescription:
+      "A hands-on business analysis course in Nigeria: requirements, user stories and BPMN process modelling with practical exercises. Enquire about the next intake.",
+    h1: "Practical Business Analysis & Process Modelling in Nigeria",
+    heroSummary:
+      "A hands-on course in the everyday work of a business analyst: gathering requirements, writing user stories and modelling processes with BPMN.",
+    primaryKeyword: "business analysis training Nigeria",
+    challengeHeading: "The day-to-day skills of a business analyst",
+    challenge: [
+      "Business analysis certifications test knowledge of a framework. Employers also want analysts who can run a workshop, write clear requirements and map a process people understand.",
+      "This course focuses on those practical skills, using realistic business scenarios from banking, telecoms and services.",
+    ],
+    whoFor: [
+      "People moving into business analyst roles",
+      "Junior analysts wanting stronger practical skills",
+      "Product, operations and IT staff who gather requirements",
+      "Candidates preparing for ECBA, CCBA or CBAP who want practice",
+    ],
+    covers: [
+      { title: "Eliciting requirements", detail: "Interviews, workshops and observation." },
+      { title: "Writing requirements", detail: "Clear requirements and acceptance criteria." },
+      { title: "User stories", detail: "Writing and refining stories with a team." },
+      { title: "Process modelling", detail: "Mapping current and future processes with BPMN." },
+      { title: "Working with stakeholders", detail: "Handling conflicting needs and getting sign-off." },
+    ],
+    outcomes: [
+      "Practice running a requirements workshop",
+      "Process maps and user stories for a realistic scenario",
+      "Confidence explaining your analysis approach in interviews",
+    ],
+    approach: courseApproach,
+    relatedServiceSlugs: [],
+    faqs: [
+      {
+        id: "ng-ba-course-cert",
+        question: "Does this course lead to an IIBA certification?",
+        answer: "No. It builds practical skills. For a formal certificate, see our ECBA, CCBA or CBAP exam preparation.",
+      },
+      {
+        id: "ng-ba-course-bpmn",
+        question: "What is BPMN?",
+        answer: "Business Process Model and Notation, a widely used standard for drawing business processes so that business and technical teams read them the same way.",
+      },
+      {
+        id: "ng-ba-course-experience",
+        question: "Do I need experience first?",
+        answer: "No. The course suits beginners and junior analysts.",
+      },
+      {
+        id: "ng-ba-course-format",
+        question: "Is it online or in person?",
+        answer: "We confirm the available formats and schedule when you enquire.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "compliance-training",
+    audience: "corporate",
+    metaTitle: "Compliance Training for Organisations in Nigeria | In-House",
+    metaDescription:
+      "Compliance training for Nigerian organisations: data protection, workplace conduct, anti-bribery and safety awareness, tailored to your policies. Request a proposal.",
+    h1: "Compliance Training for Organisations in Nigeria",
+    heroSummary:
+      "Practical compliance training that helps staff understand the rules that apply to their work and the policies your organisation has set.",
+    primaryKeyword: "compliance training Nigeria",
+    challengeHeading: "When policies exist but staff don't follow them",
+    challenge: [
+      "Most organisations have policies on data protection, conduct and safety. The risk comes when staff do not understand them or do not see how they apply to their daily work.",
+      "This training explains the relevant rules in plain terms and builds them around your own policies, so staff know what to do and when to escalate.",
+    ],
+    whoFor: [
+      "All-staff awareness programmes",
+      "Managers responsible for team compliance",
+      "Staff who handle personal data or payments",
+      "New joiners as part of onboarding",
+    ],
+    covers: [
+      { title: "Data protection", detail: "Handling personal data under the Nigeria Data Protection Act 2023." },
+      { title: "Workplace conduct", detail: "Harassment, discrimination and raising concerns." },
+      { title: "Anti-bribery and corruption", detail: "Gifts, conflicts of interest and red flags." },
+      { title: "Health and safety awareness", detail: "Everyday safety responsibilities at work." },
+      { title: "Your policies", detail: "Exercises built around your own handbook and procedures." },
+    ],
+    outcomes: [
+      "Staff who understand how the rules apply to their roles",
+      "Clear routes for raising and escalating concerns",
+      "A record of training delivered for your compliance files",
+    ],
+    approach: corporateApproach,
+    relatedServiceSlugs: ["hr-compliance-audit-firm", "employee-handbooks-and-hr-policies-firm", "workplace-investigations-firm"],
+    faqs: [
+      {
+        id: "ng-compliance-legal",
+        question: "Is this legal advice?",
+        answer:
+          "No. It is practical awareness training. Specific legal questions should go to a qualified Nigerian lawyer, and sector regulators publish their own current requirements.",
+      },
+      {
+        id: "ng-compliance-policies",
+        question: "Can you train staff on our own policies?",
+        answer: "Yes. We build the training around your handbook and procedures. If you need policies written or updated, that can be a separate piece of work.",
+      },
+      {
+        id: "ng-compliance-sector",
+        question: "Do you cover sector-specific rules, such as banking?",
+        answer: "We can tailor content to your sector after a needs assessment, and recommend specialist input where a topic needs it.",
+      },
+      {
+        id: "ng-compliance-refresh",
+        question: "How often should compliance training be repeated?",
+        answer: "Many organisations refresh it yearly and when rules or policies change. We can help you plan a cycle.",
+      },
+    ],
+    legalReviewRequired: true,
+  },
+  {
+    slug: "digital-transformation-training",
+    audience: "corporate",
+    metaTitle: "Digital Transformation Training in Nigeria | For Managers & Teams",
+    metaDescription:
+      "Digital transformation training for Nigerian organisations: leading change, adopting new tools and data-driven ways of working. Request a training proposal.",
+    h1: "Digital Transformation Training in Nigeria",
+    heroSummary:
+      "Training that helps managers and teams adopt new systems and ways of working, so technology investment turns into real change.",
+    primaryKeyword: "digital transformation training Nigeria",
+    challengeHeading: "When new systems arrive but ways of working don't change",
+    challenge: [
+      "Organisations invest in new systems, then find staff working around them. The gap is rarely the technology itself; it is skills, habits and leadership.",
+      "This training helps managers lead the change and helps teams build the confidence and skills to use new tools well.",
+    ],
+    whoFor: [
+      "Managers leading technology or process change",
+      "Teams adopting new systems",
+      "Change champions and project teams",
+      "Leadership teams planning a transformation",
+    ],
+    covers: [
+      { title: "Leading change", detail: "Explaining why, bringing people along and handling resistance." },
+      { title: "Adopting new tools", detail: "Building habits and support for new systems." },
+      { title: "Data-driven working", detail: "Using data in everyday decisions." },
+      { title: "Process improvement", detail: "Simplifying processes before and after automation." },
+      { title: "Measuring adoption", detail: "Knowing whether the change has worked." },
+    ],
+    outcomes: [
+      "Managers equipped to lead technology change",
+      "Teams more confident with new tools",
+      "A plan to measure adoption",
+    ],
+    approach: corporateApproach,
+    relatedServiceSlugs: ["digital-hr-transformation-firm", "change-management-firm", "hr-software-selection-firm"],
+    faqs: [
+      {
+        id: "ng-digital-system",
+        question: "Do you train staff on a specific software product?",
+        answer: "This training focuses on change and ways of working. Product-specific training usually comes from the vendor; we can work alongside them.",
+      },
+      {
+        id: "ng-digital-timing",
+        question: "When should we run this training?",
+        answer: "Ideally before and during a roll-out, so people are ready when the system arrives. We can plan it around your project timeline.",
+      },
+      {
+        id: "ng-digital-hr",
+        question: "Can this support an HR system roll-out?",
+        answer: "Yes. It pairs well with Apex HR's digital HR transformation service.",
+      },
+      {
+        id: "ng-digital-proposal",
+        question: "What happens after we enquire?",
+        answer: "We arrange a short consultation, agree the scope, then send a proposal. There's no commitment until you accept it.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "soft-skills-training",
+    audience: "corporate",
+    metaTitle: "Soft Skills Training for Teams in Nigeria | In-House Programmes",
+    metaDescription:
+      "Soft skills training for Nigerian teams: communication, teamwork, customer service and time management, built around your workplace. Request a proposal.",
+    h1: "Soft Skills Training for Teams in Nigeria",
+    heroSummary:
+      "Practical training in communication, teamwork, customer service and personal effectiveness, built around the situations your teams face.",
+    primaryKeyword: "soft skills training Nigeria",
+    challengeHeading: "When technical skill isn't the problem",
+    challenge: [
+      "Many performance problems are not about technical ability: unclear communication, friction between teams, or customers who feel unheard.",
+      "This training builds the everyday skills that make teams work well together and with customers, using realistic scenarios from your workplace.",
+    ],
+    whoFor: [
+      "Customer-facing teams",
+      "New joiners and graduate intakes",
+      "Teams working across departments",
+      "Staff preparing for supervisory roles",
+    ],
+    covers: [
+      { title: "Communication", detail: "Clear writing, speaking and listening at work." },
+      { title: "Teamwork", detail: "Working across teams and handling disagreement." },
+      { title: "Customer service", detail: "Handling enquiries and complaints well." },
+      { title: "Time management", detail: "Prioritising and managing workload." },
+      { title: "Presenting", detail: "Presenting ideas confidently to colleagues and clients." },
+    ],
+    outcomes: [
+      "Clearer communication within and between teams",
+      "Better handling of customer conversations",
+      "Practical habits for managing time and workload",
+    ],
+    approach: corporateApproach,
+    relatedServiceSlugs: ["leadership-and-management-training-firm", "employee-engagement-surveys-and-action-planning-firm", "learning-strategy-and-capability-development-firm"],
+    faqs: [
+      {
+        id: "ng-soft-topics",
+        question: "Can we choose which topics to cover?",
+        answer: "Yes. The needs assessment decides which topics matter most for your teams, and the programme is built around them.",
+      },
+      {
+        id: "ng-soft-groups",
+        question: "Is this suitable for large groups?",
+        answer: "Yes. Larger groups are usually split into smaller sessions so everyone can practise.",
+      },
+      {
+        id: "ng-soft-onboarding",
+        question: "Can this be part of our onboarding?",
+        answer: "Yes. Soft skills sessions often work well as part of an onboarding or graduate programme.",
+      },
+      {
+        id: "ng-soft-proposal",
+        question: "What happens after we enquire?",
+        answer: "We arrange a short consultation, agree the scope, then send a proposal. There's no commitment until you accept it.",
+      },
+    ],
+    legalReviewRequired: false,
+  },
+  {
+    slug: "custom-training-programmes",
+    audience: "corporate",
+    metaTitle: "Custom Training Programmes in Nigeria | Built Around Your Organisation",
+    metaDescription:
+      "Custom training programmes for Nigerian organisations, designed from a training needs assessment and delivered in-house, at a venue or online. Request a proposal.",
+    h1: "Custom Training Programmes in Nigeria",
+    heroSummary:
+      "Training designed from scratch around your organisation's goals, when an off-the-shelf programme doesn't fit.",
+    primaryKeyword: "custom corporate training Nigeria",
+    challengeHeading: "When no standard course fits",
+    challenge: [
+      "Some training needs are specific to one organisation: a new operating model, a merger, a product launch or a skills gap no catalogue course covers.",
+      "A custom programme starts from a training needs assessment and is built around your roles, processes and goals, combining topics from across our training where useful.",
+    ],
+    whoFor: [
+      "Organisations going through change or growth",
+      "Teams with a specific skills gap",
+      "Annual development programmes across several roles",
+      "Graduate and management development schemes",
+    ],
+    covers: [
+      { title: "Training needs assessment", detail: "Finding the gaps that matter to the business." },
+      { title: "Programme design", detail: "Objectives, content and format built for your teams." },
+      { title: "Delivery", detail: "In-house, at a venue, online or blended." },
+      { title: "Materials", detail: "Exercises and guides based on your own work." },
+      { title: "Evaluation", detail: "Measuring what changed after the programme." },
+    ],
+    outcomes: [
+      "A programme built around your organisation's priorities",
+      "Content your teams recognise from their own work",
+      "A clear view of what changed afterwards",
+    ],
+    approach: corporateApproach,
+    relatedServiceSlugs: ["learning-strategy-and-capability-development-firm", "competency-frameworks-firm", "leadership-and-management-training-firm"],
+    faqs: [
+      {
+        id: "ng-custom-start",
+        question: "Where does a custom programme start?",
+        answer: "With a training needs assessment: conversations with leaders and managers about what the business needs and where the gaps are.",
+      },
+      {
+        id: "ng-custom-mix",
+        question: "Can it combine several topics?",
+        answer: "Yes. A custom programme can draw on leadership, project management, HR, data and soft skills content, adapted to your context.",
+      },
+      {
+        id: "ng-custom-year",
+        question: "Can you plan a full year of training?",
+        answer: "Yes. We can design an annual training calendar and deliver it in stages.",
+      },
+      {
+        id: "ng-custom-proposal",
+        question: "What happens after we enquire?",
+        answer: "We arrange a short consultation, agree the scope, then send a proposal. There's no commitment until you accept it.",
       },
     ],
     legalReviewRequired: false,
