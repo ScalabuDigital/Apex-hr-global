@@ -19,7 +19,7 @@ const HUB_DESCRIPTION =
   "Browse HR and recruitment support by sector. Explore the people challenges and service pathways relevant to your industry, from healthcare to technology and beyond.";
 
 export const metadata = buildMetadata({
-  title: "Sectors We Support",
+  title: "HR & Recruitment Support by Sector",
   description: HUB_DESCRIPTION,
   path: routes.sectors.path,
   index: routes.sectors.readyToIndex,

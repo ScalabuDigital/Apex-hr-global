@@ -37,7 +37,7 @@ import { FaqWithContactForm } from "@/components/content/faq-with-contact-form";
 // buildMetadata() caller in src/app already follows this convention; this
 // was the one exception.
 export const metadata = buildMetadata({
-  title: "About",
+  title: "About Apex HR: Global HR & Recruitment Partner",
   description: aboutPageContent.lead,
   path: routes.about.path,
   index: routes.about.readyToIndex,

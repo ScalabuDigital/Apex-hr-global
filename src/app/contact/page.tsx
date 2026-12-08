@@ -25,7 +25,7 @@ import { MarketsBand } from "@/components/sections/markets-band";
 import { siteConfig } from "@/config/site";
 
 export const metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact Apex HR: HR & Recruitment Support",
   description: contactPageContent.lead,
   path: routes.contact.path,
   index: routes.contact.readyToIndex,

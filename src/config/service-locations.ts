@@ -114,5 +114,9 @@ export function getChildServicesForCategoryCombo(combo: CategoryLocationCombo): 
  * right, on top of the CLAUDE.md section 9 doorway-page concern).
  */
 export function buildComboMetaDescription(baseDescription: string, locationTitle: string, region: string): string {
-  return `${baseDescription} Serving employers in ${locationTitle} and the wider ${region}.`;
+  // Lead with the location so it survives when the description is shortened
+  // to fit search results, then add the regional line only if it still fits.
+  const withLocation = baseDescription.includes(locationTitle) ? baseDescription : `${locationTitle}: ${baseDescription}`;
+  const withRegion = `${withLocation} Serving employers across ${region}.`;
+  return withRegion.length <= 160 ? withRegion : withLocation;
 }
