@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { isWordPressConfigured, wordpressConfig } from "./config";
+import { articlesApiUrl, isWordPressConfigured, wordpressConfig } from "./config";
 import {
   extractFirstImageFromHtml,
   sanitizeArticleHtml,
@@ -41,10 +41,11 @@ const REVALIDATE_SECONDS = 300;
  * CMS) is logged server-side and surfaces as `null`, which every public
  * function in this module turns into an honest empty state.
  */
-async function wpFetch<T>(path: string): Promise<{ data: T; headers: Headers } | null> {
-  if (!isWordPressConfigured) return null;
+async function wpFetch<T>(path: string, source: "vacancies" | "articles" = "vacancies"): Promise<{ data: T; headers: Headers } | null> {
+  const base = source === "articles" ? articlesApiUrl : wordpressConfig.apiUrl;
+  if (source === "vacancies" && !isWordPressConfigured) return null;
 
-  const url = `${wordpressConfig.apiUrl}${path}`;
+  const url = `${base}${path}`;
   try {
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
@@ -194,7 +195,7 @@ export async function getPosts(options: GetPostsOptions = {}): Promise<GetPostsR
     search: options.search,
   });
 
-  const result = await wpFetch<WpRestPost[]>(`/posts?${query}`);
+  const result = await wpFetch<WpRestPost[]>(`/posts?${query}`, "articles");
   if (!result || !Array.isArray(result.data)) {
     return { posts: [], total: 0, totalPages: 0, page, unavailable: true };
   }
@@ -220,7 +221,7 @@ export async function getPosts(options: GetPostsOptions = {}): Promise<GetPostsR
  */
 export async function getPostBySlug(slug: string): Promise<Article | null> {
   const query = buildQuery({ slug: encodeURIComponent(slug), status: "publish", _embed: 1 });
-  const result = await wpFetch<WpRestPost[]>(`/posts?${query}`);
+  const result = await wpFetch<WpRestPost[]>(`/posts?${query}`, "articles");
   if (!result || !Array.isArray(result.data) || result.data.length === 0) return null;
 
   const post = result.data[0];
@@ -230,13 +231,13 @@ export async function getPostBySlug(slug: string): Promise<Article | null> {
 }
 
 export async function getCategories(): Promise<ArticleTerm[]> {
-  const result = await wpFetch<WpRestCategory[]>("/categories?per_page=100&hide_empty=true");
+  const result = await wpFetch<WpRestCategory[]>("/categories?per_page=100&hide_empty=true", "articles");
   if (!result || !Array.isArray(result.data)) return [];
   return result.data.map((category) => ({ id: category.id, name: category.name, slug: category.slug }));
 }
 
 async function resolveCategoryId(categorySlug: string): Promise<number | undefined> {
-  const result = await wpFetch<WpRestCategory[]>(`/categories?slug=${encodeURIComponent(categorySlug)}`);
+  const result = await wpFetch<WpRestCategory[]>(`/categories?slug=${encodeURIComponent(categorySlug)}`, "articles");
   if (!result || !Array.isArray(result.data) || result.data.length === 0) return undefined;
   return result.data[0].id;
 }
@@ -448,7 +449,7 @@ export async function getRelatedPosts(post: Article, limit: number): Promise<Art
       categories: categoryIds.join(","),
       exclude: post.id,
     });
-    const result = await wpFetch<WpRestPost[]>(`/posts?${query}`);
+    const result = await wpFetch<WpRestPost[]>(`/posts?${query}`, "articles");
     if (result && Array.isArray(result.data) && result.data.length > 0) {
       return result.data.filter((entry) => entry.status === "publish").map((entry) => normalizePost(entry));
     }

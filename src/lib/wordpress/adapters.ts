@@ -1,5 +1,6 @@
 import type { InsightPreview } from "@/content/home";
 import type { Article } from "./types";
+import { articleUrl } from "./config";
 
 /**
  * The one local Apex HR image every Insights/article image consumer falls
@@ -23,9 +24,9 @@ function formatDisplayDate(iso: string): string | undefined {
  * Adapts a normalised WordPress `Article` to the existing `InsightPreview`
  * shape the site's `InsightCard` component already renders (homepage
  * insights feed, insights archive) — so neither component needs to change
- * its own design/markup to display WordPress content. `href` is always the
- * root-level article route (`/{slug}/`), per this integration's URL
- * decision — never `/insights/{slug}/`.
+ * its own design/markup to display WordPress content. `href` is the
+ * article's URL on the UK site, which hosts every article (see
+ * `ARTICLE_SITE_URL` in ./config).
  */
 export function toInsightPreview(article: Article): InsightPreview {
   const primaryCategory = article.categories[0];
@@ -37,7 +38,7 @@ export function toInsightPreview(article: Article): InsightPreview {
     date: article.publishedAt,
     dateDisplay: formatDisplayDate(article.publishedAt),
     topic: primaryCategory?.name ?? "Insights",
-    href: `/${article.slug}/`,
+    href: articleUrl(article.slug),
     image: article.featuredImage,
   };
 }

@@ -69,14 +69,14 @@ async function allEntries() {
 }
 
 describe("sitemap data — WordPress article entries", () => {
-  it("includes a published article at the root-level /{slug}/ URL", async () => {
-    getAllPublishedPostsForSitemap.mockResolvedValueOnce([buildArticle()]);
-
-    const entries = await allEntries();
-    const articleEntry = entries.find((entry) => entry.loc.endsWith("/how-to-build-a-great-hr-team/"));
-
-    expect(articleEntry).toBeTruthy();
-    expect(articleEntry?.loc).not.toContain("/insights/how-to-build-a-great-hr-team/");
+  it("lists no article URLs: articles are hosted on the UK site", async () => {
+    getAllPublishedPostsForSitemap.mockResolvedValue([buildArticle()]);
+    const groups = await getSitemapGroups();
+    const entries = flattenSitemapGroups(groups);
+    expect(entries.some((entry) => entry.loc.includes("how-to-build-a-great-hr-team"))).toBe(false);
+    expect(entries.some((entry) => entry.loc.includes("apexhrllc.co.uk"))).toBe(false);
+    expect(groups.insight.every((entry) => new URL(entry.loc).pathname.startsWith("/insights/"))).toBe(true);
+    getAllPublishedPostsForSitemap.mockReset();
   });
 
   describe("sitemap data — WordPress vacancy entries", () => {
@@ -113,13 +113,6 @@ describe("sitemap data — WordPress article entries", () => {
     expect(entries.some((entry) => entry.loc.includes("blog.apexhrllc.co.uk"))).toBe(false);
   });
 
-  it("uses the post's `modified` date as lastModified", async () => {
-    getAllPublishedPostsForSitemap.mockResolvedValueOnce([buildArticle()]);
-    const entries = await allEntries();
-    const articleEntry = entries.find((entry) => entry.loc.endsWith("/how-to-build-a-great-hr-team/"));
-    expect(articleEntry?.lastModified).toEqual(new Date("2026-09-11T10:00:00.000Z"));
-  });
-
   it("excludes an article whose slug collides with a reserved Apex HR route", async () => {
     getAllPublishedPostsForSitemap.mockResolvedValueOnce([buildArticle({ slug: "contact" })]);
     const entries = await allEntries();
@@ -134,24 +127,6 @@ describe("sitemap data — WordPress article entries", () => {
     const entries = await allEntries();
     expect(entries.some((entry) => entry.loc.endsWith("/services/"))).toBe(true);
     expect(entries.some((entry) => entry.loc.endsWith("/sector/"))).toBe(true);
-  });
-
-  it("puts the article in the insight group, never in any other group", async () => {
-    getAllPublishedPostsForSitemap.mockResolvedValueOnce([buildArticle()]);
-    const groups = await getSitemapGroups();
-    expect(groups.insight.some((e) => e.loc.endsWith("/how-to-build-a-great-hr-team/"))).toBe(true);
-    for (const key of ["page", "service", "sector", "location"] as const) {
-      expect(groups[key].some((e) => e.loc.endsWith("/how-to-build-a-great-hr-team/"))).toBe(false);
-    }
-  });
-
-  it("includes the article's featured image in the insight group when present", async () => {
-    getAllPublishedPostsForSitemap.mockResolvedValueOnce([
-      buildArticle({ featuredImage: { url: "https://blog.apexhrllc.co.uk/wp-content/uploads/photo.jpg", alt: "A photo" } }),
-    ]);
-    const groups = await getSitemapGroups();
-    const entry = groups.insight.find((e) => e.loc.endsWith("/how-to-build-a-great-hr-team/"));
-    expect(entry?.images).toEqual([{ loc: "https://blog.apexhrllc.co.uk/wp-content/uploads/photo.jpg", title: "A photo" }]);
   });
 
   it("omits images entirely for an article with no featured image", async () => {

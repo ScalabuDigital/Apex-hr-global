@@ -23,7 +23,7 @@ export {
   getOpenVacanciesForSitemap,
   normalizePost,
 } from "./client";
-export { isWordPressConfigured, wordpressConfig } from "./config";
+export { isWordPressConfigured, wordpressConfig, ARTICLE_SITE_URL, articleUrl, articleHref } from "./config";
 export { toInsightPreview, INSIGHT_IMAGE_PLACEHOLDER } from "./adapters";
 export { sanitizeArticleHtml, stripHtmlToPlainText, rewriteWordPressLink, decodeHtmlEntities } from "./sanitize";
 export type {

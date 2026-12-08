@@ -1,8 +1,7 @@
 import type { PageType } from "@/types/content";
 import { contentManifest } from "@/content/manifest";
 import { absoluteUrl } from "@/config/site";
-import { isReservedSlug } from "@/config/reserved-slugs";
-import { getAllPublishedPostsForSitemap, getOpenVacanciesForSitemap } from "@/lib/wordpress";
+import { getOpenVacanciesForSitemap } from "@/lib/wordpress";
 
 /**
  * Single source of truth for grouped sitemap data, shared by every
@@ -122,11 +121,9 @@ export function getLocalSitemapGroups(): LocalSitemapGroups {
 }
 
 /**
- * The Insights group: indexable `insightCategory` manifest entries plus
- * every currently-published WordPress article. Fetches WordPress, so this
- * (unlike `getLocalSitemapGroups`) carries the ~5-minute revalidation
- * window and never throws — an unreachable or misconfigured WordPress
- * simply contributes zero article entries.
+ * The Insights group: indexable `insightCategory` manifest entries only.
+ * Blog articles live on the UK site and are listed in its sitemap, not
+ * this one.
  */
 export async function getInsightSitemapEntries(): Promise<SitemapUrlEntry[]> {
   const entries: SitemapUrlEntry[] = [];
@@ -137,18 +134,8 @@ export async function getInsightSitemapEntries(): Promise<SitemapUrlEntry[]> {
     entries.push({ loc: absoluteUrl(entry.canonicalPath) });
   }
 
-  const posts = await getAllPublishedPostsForSitemap();
-  for (const post of posts) {
-    if (isReservedSlug(post.slug)) continue;
-    const modified = new Date(post.modifiedAt);
-    entries.push({
-      loc: absoluteUrl(`/${post.slug}/`),
-      ...(Number.isNaN(modified.getTime()) ? {} : { lastModified: modified }),
-      ...(post.featuredImage
-        ? { images: [{ loc: post.featuredImage.url, ...(post.featuredImage.alt ? { title: post.featuredImage.alt } : {}) }] }
-        : {}),
-    });
-  }
+  // Articles are hosted on the UK site, which lists them in its own
+  // sitemap; this site links to them but has no article URLs to submit.
 
   return entries;
 }

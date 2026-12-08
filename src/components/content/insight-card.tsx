@@ -36,7 +36,11 @@ export function InsightCard({ insight }: InsightCardProps) {
         {insight.contentType} &middot; {insight.topic}
       </p>
       <h3 className="mt-3 font-display text-h4 font-bold text-navy">
-        <Link href={insight.href} className="hover:underline">
+        <Link
+          href={insight.href}
+          className="hover:underline"
+          {...(insight.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        >
           {insight.title}
         </Link>
       </h3>

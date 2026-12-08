@@ -229,12 +229,22 @@ describe("getPostBySlug", () => {
     await expect(getPostBySlug("any-slug")).resolves.toBeNull();
   });
 
-  it("returns null when WordPress is unconfigured, without attempting a fetch", async () => {
-    const fetchMock = vi.fn();
+  it("reads articles from the UK blog API even when the vacancy API is unconfigured", async () => {
+    const fetchMock = vi.fn<(url: string) => Promise<Response>>(async () => jsonResponse([]));
     vi.stubGlobal("fetch", fetchMock);
-    const { getPostBySlug } = await loadWordPress("");
+    const { getPostBySlug, getOpenVacancies } = await loadWordPress("");
     expect(await getPostBySlug("any-slug")).toBeNull();
+    expect(String(fetchMock.mock.calls[0]?.[0])).toMatch(/^https:\/\/blog\.apexhrllc\.co\.uk\/wp-json\/wp\/v2\/posts\?/);
+    fetchMock.mockClear();
+    expect((await getOpenVacancies()).vacancies).toEqual([]);
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("links articles to the UK site, which hosts them", async () => {
+    const { articleUrl, articleHref } = await loadWordPress();
+    expect(articleUrl("some-post")).toBe("https://www.apexhrllc.co.uk/some-post/");
+    expect(articleHref("/some-post/")).toBe("https://www.apexhrllc.co.uk/some-post/");
+    expect(articleHref("/insights/reward/")).toBe("/insights/reward/");
   });
 });
 

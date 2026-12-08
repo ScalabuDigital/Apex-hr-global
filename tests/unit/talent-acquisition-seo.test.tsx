@@ -203,7 +203,10 @@ describe("Talent acquisition cluster — rendered pages", () => {
     const h3s = [...container.querySelectorAll("h3")].map((h) => h.textContent);
     for (const section of content.guide!.sections) expect(h3s).toContain(section.heading);
     const hrefs = hrefsOf(container);
-    for (const insight of content.relatedInsights!) expect(hrefs).toContain(noSlash(insight.path));
+    // Articles are hosted on the UK site, so related insights link there.
+    for (const insight of content.relatedInsights!) {
+      expect(hrefs).toContain(noSlash(`https://www.apexhrllc.co.uk${insight.path}`));
+    }
     expect(container.textContent).not.toMatch(/\]\(/);
     for (const anchor of container.querySelectorAll('a[href^="https://"]')) {
       expect(anchor.getAttribute("rel")).toBe("noopener noreferrer");

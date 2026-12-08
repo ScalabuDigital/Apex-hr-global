@@ -4,8 +4,9 @@ This repository is the **global** Apex HR website, a standalone site. It
 started as a copy of the UK site's codebase (same design, components and
 service catalogue) but is now a separate website with its own domain,
 canonicals, sitemap and hreflang. It does not redirect to or canonicalise
-to the UK site. The only link to it is reciprocal hreflang between
-equivalent pages (see hreflang below).
+to the UK site. Its links to the UK site are reciprocal hreflang between
+equivalent pages (see hreflang below) and blog articles, which the UK site
+hosts (see Insights below).
 
 The other documents in this folder (MASTER-SITEMAP, URL-DECISION-REGISTER,
 etc.) describe the original UK build; where they disagree with this file,
@@ -60,7 +61,7 @@ To add a country: add it to both files above and copy any
 | Service in a country | `/services/{name}-firm-in-{country}/` |
 | City page | `/{code}/{city}/` (e.g. `/ng/lagos/`, `/ae/dubai/`) |
 | Countries hub | `/locations/` |
-| Insights article | `/{slug}/` (WordPress) |
+| Insights article | Hosted on the UK site: links go to `https://www.apexhrllc.co.uk/{slug}/`; `/{slug}/` here 308-redirects there |
 | Vacancy | `/jobs/{slug}/` (WordPress) |
 | Nigeria training (draft) | `/ng/training/…` — see docs/TRAINING-NIGERIA.md |
 
@@ -104,14 +105,29 @@ insights, training and the privacy policy have no UK equivalent and no
 - Contact details (phone, WhatsApp, hello@apexhrllc.com) are the same as the
   UK site, per the client.
 
+## Insights (blog articles)
+
+Decided by the user on 8 December 2026: the global site lists the UK blog
+articles but does not host them, so there is no duplicate copy.
+
+- Articles are read from `WORDPRESS_ARTICLES_API_URL` (default
+  `https://blog.apexhrllc.co.uk/wp-json/wp/v2`), separately from the
+  vacancy feed (`src/lib/wordpress/config.ts`).
+- Article cards and related-insight links point to the UK article URL and
+  open in a new tab.
+- A published article slug requested here (`/{slug}/`) permanently redirects
+  to the UK article; unknown slugs return 404.
+- Articles are not in this site's sitemap; the `/insights/` hub and category
+  pages are.
+
 ## Review before launch
 
-- **Blog and jobs share the UK site's WordPress backend.** `WORDPRESS_API_URL`
-  still points at blog.apexhrllc.co.uk (a backend API, never shown to
-  visitors). If both sites publish the same articles and vacancies, the two
-  domains will carry duplicate content. Before launch, either give this site
-  its own WordPress (or its own category/feed), or point
-  `WORDPRESS_API_URL` elsewhere.
+- **Jobs share the UK site's WordPress backend.** If `WORDPRESS_API_URL` is
+  set to blog.apexhrllc.co.uk (a backend API, never shown to visitors), this
+  site lists the UK vacancies too and the two domains carry duplicate job
+  pages. It is unset on Vercel today, so the Job Board is empty. Before
+  turning it on, give this site its own vacancy feed or category.
+
 - **Case studies** (`src/content/case-studies-data.ts`) are illustrative
   scenarios, each now set in one of the global markets (Nigeria, UAE, Kenya,
   Ireland, South Africa, Ghana, Germany, Netherlands, United States, Canada,
