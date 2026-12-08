@@ -28,11 +28,32 @@ import { getServiceJsonLd } from "@/lib/seo/structured-data";
 // sentences and is not a market-position claim.
 const LEADING_CLAIM = /\bleading\b(?!\s+to\b)/i;
 
+/** The title text a page shows, whether or not the site name is appended. */
+function titleText(title: unknown): string {
+  if (typeof title === "string") return title;
+  return String((title as { absolute?: string } | null)?.absolute ?? "");
+}
+
+/**
+ * A page keeps its full target phrase as the title whenever it fits in
+ * search results (60 characters); otherwise it uses a shorter wording that
+ * still starts with the service name and fits.
+ */
+function expectFittedTitle(title: unknown, full: string, name: string) {
+  const text = titleText(title);
+  if (full.length <= 60) {
+    expect(text, full).toBe(full);
+  } else {
+    expect(text, full).toContain(name);
+    expect(text.length, full).toBeLessThanOrEqual(60);
+  }
+}
+
 describe("Service and category pages — firm keyphrase", () => {
   it("every one of the 48 services generates a title of 'Global {Service} Firm' with no 'leading' claim", async () => {
     for (const service of services) {
       const metadata = await generateServiceMetadata({ params: Promise.resolve({ slug: service.slug }) });
-      expect(metadata.title).toBe(`Global ${service.title} Firm`);
+      expectFittedTitle(metadata.title, `Global ${service.title} Firm`, service.title);
       expect(String(metadata.title)).not.toMatch(LEADING_CLAIM);
     }
   });
@@ -40,7 +61,7 @@ describe("Service and category pages — firm keyphrase", () => {
   it("every one of the 10 service families generates a title of 'Global {Category} Firm'", async () => {
     for (const category of serviceCategories) {
       const metadata = await generateServiceMetadata({ params: Promise.resolve({ slug: category.slug }) });
-      expect(metadata.title).toBe(`Global ${category.title} Firm`);
+      expectFittedTitle(metadata.title, `Global ${category.title} Firm`, category.title);
     }
   });
 
@@ -96,13 +117,22 @@ describe("Sector pages — HR company keyphrase", () => {
 
 describe("Service-location pages — firm-in-location keyphrase, curated combinations only", () => {
   it("generates a title of '{Service} Firm in {Location}' for every one of the 36 curated combinations", async () => {
+    const titles = new Set<string>();
     for (const combo of serviceLocationCombos) {
       const metadata = await generateServiceMetadata({ params: Promise.resolve({ slug: combo.slug }) });
       const service = getService(combo.serviceSlug)!;
       const location = getLocation(combo.locationSlug)!;
-      expect(metadata.title).toBe(`${service.title} Firm in ${withArticle(location.title)}`);
+      const full = `${service.title} Firm in ${withArticle(location.title)}`;
+      const text = titleText(metadata.title);
+      if (full.length <= 60) expect(text).toBe(full);
+      // Too long in every wording: the shortest form is used, still naming
+      // both the service and the location so each page's title stays unique.
+      expect(text).toContain(service.title);
+      expect(text).toContain(location.title.replace(/^the /i, ""));
+      titles.add(text);
       expect(String(metadata.title)).not.toMatch(LEADING_CLAIM);
     }
+    expect(titles.size).toBe(serviceLocationCombos.length);
   });
 
   it("does not expand beyond the 36 curated combinations (no new service x location doorway pages)", () => {

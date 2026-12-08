@@ -1551,7 +1551,7 @@ export const trainingProgrammeContent: TrainingProgrammeContent[] = [
   {
     slug: "practical-business-analysis",
     audience: "professional",
-    metaTitle: "Practical Business Analysis & Process Modelling Course in Nigeria",
+    metaTitle: "Practical Business Analysis Course in Nigeria | Requirements & BPMN",
     metaDescription:
       "A hands-on business analysis course in Nigeria: requirements, user stories and BPMN process modelling with practical exercises. Enquire about the next intake.",
     h1: "Practical Business Analysis & Process Modelling in Nigeria",

@@ -40,6 +40,15 @@ export function generateStaticParams() {
   ].map((entry) => ({ slug: entry.slug }));
 }
 
+/**
+ * Title wordings for a global service page, longest first: the page's
+ * target phrase, then shorter forms used only when the longer one would be
+ * cut off in search results (see fitTitle).
+ */
+function globalServiceTitleOptions(name: string): string[] {
+  return [`Global ${name} Firm`, `${name} Firm: Global Support`, `Global ${name} Services`, `${name} Firm`, name];
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const category = getServiceCategory(slug);
@@ -48,7 +57,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (category) {
     const content = serviceCategoryContent.find((entry) => entry.slug === slug);
     return buildMetadata({
-      title: `Global ${category.title} Firm`,
+      title: globalServiceTitleOptions(category.title),
       description: content?.metaDescription ?? content?.summary,
       path: `/services/${slug}/`,
       index: routes.services.readyToIndex,
@@ -59,7 +68,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (service) {
     const content = serviceContent.find((entry) => entry.slug === slug);
     return buildMetadata({
-      title: `Global ${service.title} Firm`,
+      title: globalServiceTitleOptions(service.title),
       description: content?.metaDescription,
       path: `/services/${slug}/`,
       index: routes.services.readyToIndex,
@@ -76,7 +85,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       const entity = getService(combo.serviceSlug);
       const content = serviceContent.find((entry) => entry.slug === combo.serviceSlug);
       return buildMetadata({
-        title: entity ? `${entity.title} Firm in ${locationTitle}` : "Service",
+        title: entity ? [`${entity.title} Firm in ${locationTitle}`, `${entity.title} in ${locationTitle}`, `${entity.title} ${locationTitle.replace(/^the /, "")}`] : "Service",
         description:
           content && locationInfo
             ? buildComboMetaDescription(content.metaDescription, locationTitle, locationInfo.region)

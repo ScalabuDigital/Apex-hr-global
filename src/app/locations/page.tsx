@@ -27,7 +27,7 @@ const HUB_DESCRIPTION =
   "Apex HR supports employers with HR and recruitment services across Africa, North America, Europe and the Middle East, including remote and cross-border teams.";
 
 export const metadata = buildMetadata({
-  title: "Countries We Support",
+  title: "HR & Recruitment Support by Country",
   description: HUB_DESCRIPTION,
   path: routes.locations.path,
   index: routes.locations.readyToIndex,
