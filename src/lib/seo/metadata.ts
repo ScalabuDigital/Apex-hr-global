@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { absoluteUrl, siteConfig } from "@/config/site";
-import type { HreflangMap } from "@/lib/seo/hreflang";
+import { pageHreflang, ukEntry, type HreflangMap } from "@/lib/seo/hreflang";
 
 interface BuildMetadataOptions {
   /**
@@ -102,6 +102,9 @@ export function buildMetadata({
   canonicalUrl,
 }: BuildMetadataOptions): Metadata {
   const canonical = canonicalUrl ?? absoluteUrl(path);
+  // The page's UK equivalent (if any) is added to its own metadata only:
+  // country pages share the cluster but have no UK pair.
+  const languages = canonicalUrl ? hreflang : hreflang ? { ...hreflang, ...ukEntry(path) } : pageHreflang(path);
   const { text: titleText, value: titleValue } = fitTitle(title);
   const fittedDescription = description ? fitDescription(description) : description;
   const ogImage = {
@@ -116,7 +119,7 @@ export function buildMetadata({
     description: fittedDescription,
     alternates: {
       canonical,
-      ...(hreflang ? { languages: hreflang } : {}),
+      ...(languages ? { languages } : {}),
     },
     robots: {
       index,
@@ -127,7 +130,6 @@ export function buildMetadata({
       description: fittedDescription,
       url: canonical,
       siteName: siteConfig.name,
-      locale: "en_GB",
       type: "website",
       images: [ogImage],
     },

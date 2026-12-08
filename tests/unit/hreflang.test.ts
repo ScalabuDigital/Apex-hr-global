@@ -49,8 +49,8 @@ describe("homepage hreflang cluster", () => {
     expect(Object.keys(cluster)).toHaveLength(2 + locations.length);
   });
 
-  it("is emitted identically on the homepage and on every country hub (reciprocal)", () => {
-    expect(homeMetadata.alternates?.languages).toEqual(cluster);
+  it("is emitted on the homepage and on every country hub (reciprocal); only the homepage adds its UK pair", () => {
+    expect(homeMetadata.alternates?.languages).toEqual({ ...cluster, "en-GB": "https://www.apexhrllc.co.uk/" });
     for (const location of locations) {
       const metadata = countryMetadata(location.countryCode);
       expect(metadata.alternates?.languages).toEqual(cluster);

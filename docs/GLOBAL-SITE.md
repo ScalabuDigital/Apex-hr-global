@@ -3,8 +3,9 @@
 This repository is the **global** Apex HR website, a standalone site. It
 started as a copy of the UK site's codebase (same design, components and
 service catalogue) but is now a separate website with its own domain,
-canonicals, sitemap and hreflang. It does not link to, redirect to or
-canonicalise to the UK site, and nothing here changes the UK site.
+canonicals, sitemap and hreflang. It does not redirect to or canonicalise
+to the UK site. The only link to it is reciprocal hreflang between
+equivalent pages (see hreflang below).
 
 The other documents in this folder (MASTER-SITEMAP, URL-DECISION-REGISTER,
 etc.) describe the original UK build; where they disagree with this file,
@@ -68,17 +69,25 @@ UK build's 62 role pages were UK-specific and were removed.
 
 ## hreflang
 
-Implemented in `src/lib/seo/hreflang.ts`. Every URL in every cluster is on
-www.apexhrllc.com, so the clusters are reciprocal on their own:
+Implemented in `src/lib/seo/hreflang.ts` and applied in `buildMetadata`:
 
 - **Homepage cluster** (homepage and all 12 country hubs): `x-default` and
   `en` → `/`, `en-XX` → each country hub.
-- **Service clusters** (only services that have country versions):
-  `x-default`/`en` → the global service page, `en-XX` → each
+- **Service clusters** (services with country versions): `x-default`/`en` →
+  the global service page, `en-XX` → each
   `/services/{name}-firm-in-{country}/` page.
+- **UK pair** (`en-GB`): added only on the global page itself, never on
+  country pages, because the UK page links back to the global page alone.
+  The homepage gets `en-GB` → the UK homepage; each global service, family
+  and sector page → its `-in-the-uk/` equivalent; `/services/`, `/sector/`,
+  About, Contact, For Employers and For Candidates → the same path on the
+  UK site.
 
-Pages without regional versions (sectors, About, Contact, etc.) carry no
-hreflang, only a self-canonical.
+The UK site emits the matching pair (`en-GB` → itself, `en`/`x-default` →
+this site), so the UK links are reciprocal; decision D-022 in the UK
+site's URL decision register (8 December 2026). Country pages, jobs,
+insights, training and the privacy policy have no UK equivalent and no
+`en-GB` link. Canonicals always stay on www.apexhrllc.com.
 
 ## Copy changes from the original UK build
 
