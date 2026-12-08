@@ -57,7 +57,7 @@ export const aboutPageContent: InfoPageContent = {
 export const contactPageContent: InfoPageContent = {
   kicker: "Contact",
   heading: "Contact Apex HR",
-  lead: "Whether you are hiring, navigating a people challenge or planning for growth, start with a straightforward conversation with an Apex HR adviser, wherever you are based.",
+  lead: "Hiring in a new country, supporting a team abroad or planning international growth? Tell us where you operate and an Apex HR adviser with the right market experience will follow up.",
   sections: [
     {
       heading: "How to get in touch",
@@ -65,24 +65,24 @@ export const contactPageContent: InfoPageContent = {
     },
     {
       heading: "What happens next",
-      body: "After you get in touch, an Apex HR adviser reviews the details and follows up to discuss your needs and appropriate next steps.",
+      body: "An Apex HR adviser reviews your enquiry, including the countries involved, and arranges a call at a time that suits your time zone to agree next steps.",
     },
   ],
   faqs: [
     {
       id: "what-to-include",
-      question: "What information should I include?",
-      answer: "A brief description of the role, people issue or business objective is enough to start. More detail can be discussed confidentially during the first conversation.",
+      question: "What should I include in my enquiry?",
+      answer: "The country or countries involved and a short description of the role, people issue or plan. Detail can follow, confidentially, in the first conversation.",
     },
     {
       id: "sensitive-matter",
-      question: "Can I discuss a sensitive employee matter?",
-      answer: "Yes. You can keep the initial enquiry brief and ask for a confidential call with an appropriate HR adviser.",
+      question: "Can I raise a sensitive matter in an overseas team?",
+      answer: "Yes. Keep the first message brief and ask for a confidential call. We will involve an adviser familiar with the country concerned.",
     },
     {
       id: "projects-and-retainers",
-      question: "Do you support one-off projects and ongoing retainers?",
-      answer: "Yes. Support can be structured as a defined project, an interim or fractional assignment, or an ongoing retained partnership.",
+      question: "Can we start with a single project in one country?",
+      answer: "Yes. You can start with one project, such as a first hire or a policy review, and extend into other countries or ongoing support later.",
     },
     {
       id: "time-zones",
@@ -106,7 +106,7 @@ export const contactPageContent: InfoPageContent = {
 export const forEmployersPageContent: InfoPageContent = {
   kicker: "Employers",
   heading: "HR and recruitment support for employers",
-  lead: "Explore outsourced HR, recruitment and strategic people support for employers worldwide, with Apex HR helping you find the right service for your needs.",
+  lead: "Hiring in a new country, supporting teams across several or reorganising across borders: find the HR and recruitment support that fits your footprint.",
   sections: [
     {
       heading: "Where to start",
@@ -127,9 +127,9 @@ export const forEmployersPageContent: InfoPageContent = {
   primaryCta: { label: "Find Talent", href: routes.findTalent.path },
   secondaryCta: { label: "Explore HR Services", href: routes.services.path },
   faqs: [
-    { id: "size", question: "Does Apex HR work with businesses of all sizes?", answer: "Support is scaled to the size and needs of your business, from early-stage startups to larger established employers." },
-    { id: "combine", question: "Can we combine recruitment and HR support?", answer: "Yes. An engagement can combine recruitment delivery with onboarding, contracts, policies, reward advice or wider workforce support." },
-    { id: "retained", question: "Do you offer ongoing retained support?", answer: "Yes. Retained HR support can provide an ongoing source of advice and delivery, with scope agreed around your organisation's priorities." },
+    { id: "size", question: "Do you only work with large multinationals?", answer: "No. Support is scaled to your business, from a startup making its first overseas hire to an established employer with teams in several regions." },
+    { id: "combine", question: "Can one engagement cover hiring and HR in a new country?", answer: "Yes. Recruitment can be combined with contracts, onboarding, policies and pay advice, so new hires in a new market start on the right footing." },
+    { id: "retained", question: "Do you offer ongoing HR support across countries?", answer: "Yes. Retained HR support gives head office and local managers one source of advice, with the countries and scope agreed up front." },
     { id: "new-market", question: "We are entering a new country. Can you help us hire our first team?", answer: "Yes. Apex HR can help you plan the roles, understand local pay and employment practice, recruit your first hires and put contracts and policies in place. Entity, tax and immigration structuring should come from qualified local advisers, and we work alongside them." },
     { id: "multi-country", question: "Can you support teams spread across several countries?", answer: "Yes. We can align recruitment, policies, pay structures and performance processes across countries while respecting local employment rules, with one point of contact for the whole engagement." },
     { id: "local-law", question: "Do you provide legal advice?", answer: "Apex HR provides practical HR guidance and builds compliant people processes. Where formal legal advice is needed under local law, we work alongside qualified in-country legal counsel." },
@@ -139,7 +139,7 @@ export const forEmployersPageContent: InfoPageContent = {
 export const forCandidatesPageContent: InfoPageContent = {
   kicker: "Candidates",
   heading: "Find your next role with Apex HR",
-  lead: "Learn how Apex HR helps candidates explore opportunities when available, join the talent pool and understand the recruitment process.",
+  lead: "Search vacancies with employers in twelve countries, join the Apex talent pool and get straight advice on applying in your own country or abroad.",
   sections: [
     {
       heading: "Ways to connect",

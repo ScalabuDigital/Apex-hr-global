@@ -120,28 +120,28 @@ export interface TrustContent {
 
 // TODO: Replace with verified statistics, accreditations or client logos once approved.
 export const trust: TrustContent = {
-  kicker: "Why employers work with us",
-  heading: "One partner across HR and recruitment",
+  kicker: "Why international employers choose us",
+  heading: "One people partner for every market you work in",
   description:
-    "Practical people expertise that works in the real world, not advice that simply sits in a report.",
+    "Hiring, HR advice and people strategy from one team, adapted to the rules and talent market in each country.",
   capabilityStatements: [
     {
       id: "single-partner",
       icon: "connected",
-      title: "One connected partner",
-      detail: "HR advisory and recruitment delivered as one joined-up service.",
+      title: "One partner, many countries",
+      detail: "No need for a separate recruiter and HR adviser in every market.",
     },
     {
       id: "practical-guidance",
       icon: "practical",
-      title: "Advice managers can use",
-      detail: "Clear, practical guidance designed for action, not filing away.",
+      title: "Local practice built in",
+      detail: "Each country's rules checked, with in-country counsel where formal advice is needed.",
     },
     {
       id: "embedded-support",
       icon: "partnership",
-      title: "Alongside your team",
-      detail: "Experienced advisers who stay close from recommendation to delivery.",
+      title: "Across your time zones",
+      detail: "Advisers who work with head office and local managers, from West Africa to the Gulf and North America.",
     },
   ],
   // PLACEHOLDER figures — see TrustContent.stats doc comment above. Not verified.
@@ -275,9 +275,9 @@ export const employerProblems: EmployerProblem[] = [
     id: "compliance-risk",
     icon: "compliance",
     problem: "Compliance and employment law risk",
-    solutionTitle: "Stay compliant as employment law changes.",
+    solutionTitle: "Keep up with employment rules in every country.",
     detail:
-      "Keep policies, contracts and people processes current, consistent and legally sound, before small gaps become costly risks.",
+      "Review contracts, policies and processes market by market, so gaps in one country are found before they become costly.",
     serviceLabel: "HR Compliance Audit",
     href: "/services/hr-compliance-audit-firm/",
   },
@@ -287,7 +287,7 @@ export const employerProblems: EmployerProblem[] = [
     problem: "Slow, costly hiring",
     solutionTitle: "Hire the right people, without costly delays.",
     detail:
-      "Reduce long vacancies and avoid poor-fit hires with a focused recruitment process built around the role and your organisation.",
+      "Fill roles in unfamiliar markets with a process built around local talent, pay and notice-period norms, and your organisation.",
     serviceLabel: "Permanent Recruitment",
     href: "/services/permanent-recruitment-firm/",
   },
@@ -295,9 +295,9 @@ export const employerProblems: EmployerProblem[] = [
     id: "unclear-reward",
     icon: "reward",
     problem: "Unclear reward and pay structures",
-    solutionTitle: "Build a fair and defensible pay structure.",
+    solutionTitle: "Set pay with confidence in each market.",
     detail:
-      "Bring consistency to pay decisions with robust market benchmarking, clear salary bands and an approach employees can trust.",
+      "Use local market data and one grading framework, so pay is consistent across countries and easier to explain.",
     serviceLabel: "Salary Benchmarking",
     href: "/services/salary-benchmarking-firm/",
   },
@@ -305,9 +305,9 @@ export const employerProblems: EmployerProblem[] = [
     id: "leadership-gaps",
     icon: "leadership",
     problem: "Leadership capability gaps",
-    solutionTitle: "Give managers the skills to lead well.",
+    solutionTitle: "Prepare managers to run international teams.",
     detail:
-      "Develop confident people leaders who can communicate clearly, manage performance and bring out the best in their teams.",
+      "Develop managers who can communicate, give feedback and manage performance across cultures and time zones.",
     serviceLabel: "Leadership & Management Training",
     href: "/services/leadership-and-management-training-firm/",
   },
@@ -331,32 +331,32 @@ export interface FeaturedServiceGroup {
 const featuredServiceCategories: Record<string, { description: string; imageSrc: string }> = {
   "outsourced-hr-services-firm": {
     description:
-      "Ongoing HR support from an embedded partner who knows your business, covering everything from day-to-day people queries to full HR management.",
+      "Ongoing HR advice for head office and local managers, with contracts and policies that fit each country you employ in.",
     imageSrc: "/images/outsourced-hr-services.png",
   },
   "recruitment-and-talent-acquisition-firm": {
     description:
-      "Permanent, contract and executive hiring delivered by recruiters who understand HR as well as talent, so you find the right people without compromising on fit.",
+      "Permanent, executive, contract and volume hiring in the markets where you need people, from a first overseas hire to a new country team.",
     imageSrc: "/images/recruitment-talent-acquisition.png",
   },
   "employment-law-and-employee-relations-firm": {
     description:
-      "Practical, informed support through redundancies, investigations, disputes and tribunal processes, so sensitive situations are handled with confidence.",
+      "HR support through restructuring, transfers, investigations and disputes in each country, working alongside local employment lawyers.",
     imageSrc: "/images/employment-law-and-employee-relations.png",
   },
   "compensation-reward-and-benefits-firm": {
     description:
-      "Salary benchmarking, pay structures and reward strategy that keep your offer competitive and fair, helping you attract and retain the people you need.",
+      "Country-by-country pay data, global grading and reward strategy, plus preparation for pay transparency rules in your markets.",
     imageSrc: "/images/compensation-reward-and-benefits.png",
   },
   "learning-and-leadership-development-firm": {
     description:
-      "Leadership training, coaching and capability programmes built around your people's real challenges, developing managers who get the best from their teams.",
+      "Training and coaching for managers and leaders who run teams across countries, cultures and time zones.",
     imageSrc: "/images/learning-and-leadership-development.png",
   },
   "strategic-hr-and-workforce-advisory-firm": {
     description:
-      "People strategy and workforce planning that align your HR function with where the business is heading, so you can plan ahead with confidence.",
+      "People strategy, workforce planning and global mobility for businesses deciding where to hire and how to move people between countries.",
     imageSrc: "/images/strategic-hr-and-workforce-advisory.png",
   },
 };
@@ -388,9 +388,9 @@ export interface RecruitmentSpotlightContent {
 // TODO: Replace with stakeholder-approved recruitment copy.
 export const recruitmentSpotlight: RecruitmentSpotlightContent = {
   kicker: "Recruitment",
-  heading: "Hire with a recruitment partner who knows HR too",
+  heading: "Hire across borders with a partner who knows HR too",
   description:
-    "From single permanent hires to executive search and full RPO, Apex HR combines recruitment delivery with HR expertise.",
+    "From a first hire in a new country to a regional leadership search or a multi-country RPO, Apex HR recruits with HR expertise behind every hire.",
   cta: { label: "Find Talent", href: routes.findTalent.path, analyticsId: "recruitment-spotlight-find-talent" },
   features: [
     { title: "Permanent Recruitment", href: "/services/permanent-recruitment-firm/" },
@@ -415,17 +415,17 @@ export const valuePropositions: ValueProposition[] = [
   {
     id: "one-partner",
     title: "One partner across HR and recruitment",
-    detail: "Avoid juggling separate HR, legal and recruitment suppliers.",
+    detail: "Avoid managing a different HR and recruitment supplier in every country.",
   },
   {
     id: "practical",
-    title: "Practical, not just policy",
-    detail: "Guidance built to be used by managers, not filed away.",
+    title: "Practical in every market",
+    detail: "Guidance written for the local managers who have to use it.",
   },
   {
     id: "embedded",
-    title: "Advisors who work alongside your team",
-    detail: "Embedded support rather than a one-off report and handover.",
+    title: "Advisers who work alongside your team",
+    detail: "Support for head office and country teams, not a one-off report and handover.",
   },
   {
     id: "compliance-first",
@@ -435,7 +435,7 @@ export const valuePropositions: ValueProposition[] = [
   {
     id: "sector-aware",
     title: "Sector-aware delivery",
-    detail: "Support shaped around your sector's real hiring and people challenges, not a generic playbook.",
+    detail: "Support shaped around how your sector hires and works in each region, not a generic playbook.",
   },
   {
     id: "global-reach",
@@ -490,11 +490,11 @@ export interface ProcessStepContent {
 
 // Per CLAUDE.md section 11.
 export const processSteps: ProcessStepContent[] = [
-  { id: "understand", step: "01", title: "Understand", detail: "We learn your business, people and priorities." },
-  { id: "diagnose", step: "02", title: "Diagnose", detail: "We identify what's working and what's holding you back." },
-  { id: "recommend", step: "03", title: "Recommend", detail: "We propose a clear, practical plan of action." },
-  { id: "implement", step: "04", title: "Implement", detail: "We deliver the plan alongside your team." },
-  { id: "measure", step: "05", title: "Measure", detail: "We track outcomes and adjust as your business changes." },
+  { id: "understand", step: "01", title: "Understand", detail: "We learn your business, your countries and your plans." },
+  { id: "diagnose", step: "02", title: "Diagnose", detail: "We find what is working, market by market, and what is holding you back." },
+  { id: "recommend", step: "03", title: "Recommend", detail: "We propose one plan, with local steps where countries differ." },
+  { id: "implement", step: "04", title: "Implement", detail: "We deliver it with head office and local teams." },
+  { id: "measure", step: "05", title: "Measure", detail: "We track results and adjust as you enter new markets." },
 ];
 
 // --- Case studies ---------------------------------------------------------
@@ -546,9 +546,9 @@ export interface CandidateGatewayContent {
 // all stay reachable without every one needing a button in this section.
 export const candidateGateway: CandidateGatewayContent = {
   kicker: "Careers",
-  heading: "Your next opportunity could start here",
+  heading: "Looking for a role in one of our markets?",
   description:
-    "Search current vacancies or join the Apex talent pool so we can contact you about future opportunities.",
+    "Search vacancies across our twelve countries, or join the Apex talent pool and tell us where you would like to work.",
   links: [
     { label: "Job Board", href: routes.jobs.path, analyticsId: "candidate-gateway-job-board" },
     { label: "Upload Your CV", href: routes.forCandidates.path, analyticsId: "candidate-gateway-upload-cv" },
@@ -590,15 +590,15 @@ export interface FaqItem {
 export const employerFaqs: FaqItem[] = [
   {
     id: "outsourced-hr",
-    question: "What is outsourced HR support?",
+    question: "How does outsourced HR work across several countries?",
     answer:
-      "Outsourced HR gives your business access to HR expertise (policies, compliance, employee relations and day-to-day advice) without hiring a full in-house team.",
+      "Apex HR becomes your HR adviser for head office and local managers, covering policies, contracts, employee relations and day-to-day questions in each country, without an HR team in every market.",
   },
   {
     id: "recruitment-scope",
-    question: "Can Apex HR help with a single vacancy or ongoing recruitment?",
+    question: "Can Apex HR hire our first employees in a new country?",
     answer:
-      "Yes. Apex HR supports both one-off hires and ongoing recruitment programmes, including permanent, contract and executive search.",
+      "Yes. Apex HR supports single hires, first teams in a new market and ongoing recruitment programmes, including permanent, contract, executive and RPO.",
   },
   {
     id: "international",
@@ -622,7 +622,7 @@ export interface FinalCtaContent {
 }
 
 export const finalCta: FinalCtaContent = {
-  heading: "Ready to talk about your hiring or HR need?",
-  description: "Tell us what you're looking for and an Apex HR advisor will get back to you.",
+  heading: "Hiring or growing in a new market?",
+  description: "Tell us the countries and the role or challenge, and an Apex HR adviser will get back to you.",
   primaryCta: { label: "Find Talent", href: routes.findTalent.path, analyticsId: "final-cta-find-talent" },
 };

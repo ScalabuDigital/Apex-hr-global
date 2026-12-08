@@ -63,40 +63,40 @@ const engagementModels = [
   {
     icon: ClipboardList,
     title: "Project support",
-    detail: "A defined outcome, scope and timetable for a specific recruitment, HR or people initiative.",
+    detail: "A defined piece of work, such as hiring a first team in a new country or a multi-country policy review, with an agreed scope and timetable.",
   },
   {
     icon: BadgePlus,
     title: "Retained partnership",
-    detail: "Ongoing access to practical HR advice and support, scaled around the organisation's needs.",
+    detail: "Ongoing HR advice for head office and local managers, covering the countries you employ in.",
   },
   {
     icon: ChartNoAxesCombined,
     title: "Interim or fractional",
-    detail: "Experienced HR leadership or delivery capacity added for change, growth or temporary cover.",
+    detail: "Senior HR leadership or extra capacity for a market entry, an integration or temporary cover.",
   },
 ];
 
 const valuePoints = [
   {
-    title: "One connected partner",
-    detail: "Recruitment, day-to-day HR and strategic people advice can work together instead of sitting in separate silos.",
+    title: "One partner across countries",
+    detail: "Hiring, HR advice and people strategy from one team, instead of a different supplier in every market.",
   },
   {
-    title: "Practical, not theoretical",
-    detail: "Recommendations are translated into decisions, tools and actions that managers can use.",
+    title: "Local rules checked, not assumed",
+    detail: "Advice reflects each country's practice, with in-country legal counsel involved where formal advice is needed.",
   },
   {
-    title: "Support scaled to the need",
-    detail: "Engagements can flex from a focused project to an ongoing partnership or interim leadership.",
+    title: "Built around your footprint",
+    detail: "Support grows with you, from a first overseas hire to teams in several regions.",
   },
 ];
 
 const growthStages = [
-  { title: "Build", detail: "Contracts, policies, hiring processes and core HR foundations." },
-  { title: "Scale", detail: "Management capability, consistent process and faster recruitment." },
-  { title: "Strengthen", detail: "Performance, reward, employee experience and workforce planning." },
-  { title: "Transform", detail: "Organisation design, culture change, HR technology and strategic advisory." },
+  { title: "Enter", detail: "First hires, contracts and HR foundations in a new country." },
+  { title: "Scale", detail: "Hiring capacity, shared policies and managers who can lead across borders." },
+  { title: "Align", detail: "Common grading, reward, performance and employee experience across markets." },
+  { title: "Transform", detail: "Regional structures, deal integration, HR technology and workforce planning." },
 ];
 
 /**
@@ -131,7 +131,7 @@ export default function ForEmployersPage() {
               <RevealHeading>
                 <SectionKicker tone="dark">For employers</SectionKicker>
                 <h1 className="mt-4 max-w-xl font-display text-display font-bold text-white">
-                  The right people support, exactly when you need it
+                  HR and recruitment for employers in every market you operate in
                 </h1>
               </RevealHeading>
               <FadeUp delay={0.15} className="flex flex-col gap-6">
@@ -204,12 +204,12 @@ export default function ForEmployersPage() {
               <div>
                 <SectionKicker tone="light">Where to start</SectionKicker>
                 <h2 className="mt-4 max-w-lg font-display text-h1 font-bold text-navy">
-                  Begin with the challenge, not the service name
+                  Start with what you need to do next
                 </h2>
               </div>
               <p className="text-body text-text-secondary">
-                Select the challenge closest to yours to see a clear explanation and a direct
-                route to relevant support.
+                Choose the challenge closest to yours, whether it is a first hire abroad or a
+                group-wide change, and see where to start.
               </p>
             </RevealHeading>
 
@@ -236,12 +236,12 @@ export default function ForEmployersPage() {
               <div>
                 <SectionKicker tone="dark">How engagements work</SectionKicker>
                 <h2 className="mt-4 max-w-md font-display text-h1 font-bold text-white">
-                  Flexible support with a clear scope
+                  Engagements shaped around your countries
                 </h2>
               </div>
               <p className="text-body text-white/70">
-                Apex HR can support a defined project, provide ongoing cover, or add senior
-                capability temporarily, whichever fits how your organisation needs to work.
+                A single project, ongoing support or senior leadership for a period, agreed around
+                the markets involved and the time zones you work in.
               </p>
             </RevealHeading>
 
@@ -271,7 +271,7 @@ export default function ForEmployersPage() {
             <RevealHeading>
               <SectionKicker tone="light">Why Apex HR</SectionKicker>
               <h2 className="mt-4 max-w-md font-display text-h1 font-bold text-navy">
-                Advice your managers can actually use
+                One standard, adapted for each market
               </h2>
             </RevealHeading>
             <StaggerContainer>
@@ -295,7 +295,7 @@ export default function ForEmployersPage() {
             <RevealHeading>
               <SectionKicker tone="dark">Built for every growth stage</SectionKicker>
               <h2 className="mt-4 max-w-lg font-display text-h1 font-bold text-white">
-                Support that evolves with the organisation
+                Support for each stage of international growth
               </h2>
             </RevealHeading>
             <StaggerContainer className="mt-10 grid grid-cols-1 gap-8 border-t border-white/20 pt-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -329,11 +329,11 @@ export default function ForEmployersPage() {
       <div className="flex flex-col gap-6 bg-gold p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:p-14">
         <RevealHeading>
           <h3 className="font-display text-h2 font-bold text-navy">
-            What does your organisation need next?
+            Where are you hiring or growing next?
           </h3>
           <p className="mt-2 max-w-md text-body text-navy/80">
-            Whether the priority is hiring, dependable HR support or a complex people
-            challenge, Apex HR can help you identify the right place to start.
+            Tell us the countries and the challenge, from a first hire abroad to a multi-country
+            restructure, and Apex HR will suggest where to start.
           </p>
         </RevealHeading>
         {forEmployersPageContent.primaryCta && (
