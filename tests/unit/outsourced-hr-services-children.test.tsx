@@ -119,7 +119,8 @@ describe("Outsourced HR Services children — catalogue integrity", () => {
     const offenders: string[] = [];
     for (const slug of APPROVED_SIX) {
       const content = serviceContent.find((c) => c.slug === slug)!;
-      const allText = JSON.stringify(content);
+      // URLs are excluded: a UK blog slug may spell it "advisor"; the visible copy may not.
+      const allText = JSON.stringify(content).replace(/https:\/\/[^\s)"]+/g, "");
       if (AMERICAN_ADVISOR.test(allText)) offenders.push(slug);
     }
     expect(offenders).toEqual([]);

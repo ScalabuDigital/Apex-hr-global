@@ -127,6 +127,13 @@ export interface ServiceContent {
   guide?: ContentGuide;
   /** Verified, published Apex insight articles relevant to this service. */
   relatedInsights?: RelatedInsightLink[];
+  /**
+   * One sentence, shown after the employer challenge on the canonical
+   * service page, with an inline `[anchor](url)` link to the closest
+   * article on the UK blog (www.apexhrllc.co.uk), which hosts all Apex HR
+   * articles. Never read by location templates.
+   */
+  furtherReading?: string;
 }
 
 export const serviceCategoryContent: ServiceCategoryContent[] = [
@@ -836,6 +843,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "retained HR services",
     heroSummary: "One retained HR adviser for a workforce spread across countries, so managers in every market know who to call and get an answer that fits local rules.",
     employerChallenge: "Once a business employs people in more than one country, HR questions arrive in different time zones, under different employment laws and often through local managers with no HR background. Without a retained adviser, each country improvises its own answers and head office loses sight of the risk.",
+    furtherReading: "For a closer look at what a retainer usually covers, see our UK guide to [what retained HR services include](https://www.apexhrllc.co.uk/what-are-retained-hr-services-uk/).",
     businessOutcomes: [
       "One named HR contact for managers in every country you employ in",
       "Consistent handling of people issues across markets, with local differences recorded",
@@ -900,6 +908,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "HR support for startups",
     heroSummary: "HR foundations for startups and small businesses that hire beyond their home country, so remote and overseas hires start on the right footing.",
     employerChallenge: "Startups now hire their first people wherever the talent is, often in a different country from the founders. Contracts copied from the home market, contractors who look like employees and missing local paperwork can all create risk that only shows up during fundraising or a dispute.",
+    furtherReading: "If you are still deciding what to put in place first, our UK article on [the HR services small businesses need](https://www.apexhrllc.co.uk/what-hr-services-do-small-businesses-need-in-the-uk/) is a useful starting point.",
     businessOutcomes: [
       "Contracts and offer letters that fit the country each person works in",
       "A clear view of when to engage people as employees and when as contractors",
@@ -963,6 +972,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "fractional HR director",
     heroSummary: "Part-time senior people leadership for businesses growing across countries, before a full-time Chief People Officer makes sense.",
     employerChallenge: "International growth raises people questions that need a senior voice: where to hire, how to organise teams across countries, how far to standardise pay and policy. Many businesses reach that point well before they can justify a full-time HR director.",
+    furtherReading: "Our UK guide explains [what a fractional HR director does and when to hire one](https://www.apexhrllc.co.uk/fractional-hr-director-uk/).",
     businessOutcomes: [
       "Senior people leadership at board or leadership-team level without a full-time hire",
       "A people strategy that matches the countries you operate in and plan to enter",
@@ -1033,6 +1043,7 @@ export const serviceContent: ServiceContent[] = [
     // those pages, reported in full in the Batch 6C2 closing report.
     heroSummary: "A country-by-country review of your HR practices, showing where each market falls short and what to fix first.",
     employerChallenge: "Employers with staff in several countries often apply one set of documents everywhere, or let each country drift on its own. Either way, gaps against local employment law, data protection rules or work-permit requirements stay hidden until an inspection, a dispute or a deal brings them out.",
+    furtherReading: "For an example of the checks involved, see our UK article on [what an HR compliance audit covers](https://www.apexhrllc.co.uk/what-is-an-hr-compliance-audit-uk/).",
     businessOutcomes: [
       "A side-by-side view of HR compliance risk in each country",
       "A prioritised action plan that ranks fixes across markets",
@@ -1095,6 +1106,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "employee handbook and HR policies",
     heroSummary: "A global employee handbook with country addenda, so staff everywhere share the same core policies and each market's local rules are covered.",
     employerChallenge: "Copying a home-country handbook to every market creates policies that local law does not support, while separate handbooks per country make it hard to keep one culture and one standard. International employers need a shared core and a clear record of where each country differs.",
+    furtherReading: "For a single-country example, read our UK guide to [what an employee handbook should include](https://www.apexhrllc.co.uk/what-should-employee-handbook-include-uk/).",
     businessOutcomes: [
       "One core set of policies that applies to staff everywhere",
       "Country addenda that record where local rules differ",
@@ -1156,6 +1168,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "payroll advisory",
     heroSummary: "Advice on running payroll across several countries: processes, controls, HR data flows and the in-country providers who pay your people.",
     employerChallenge: "Paying staff in several countries usually means several payroll providers, currencies, tax rules and pay calendars. Data passed by email between HR and each provider, and no one view of the whole, make errors more likely and harder to spot.",
+    furtherReading: "Our UK article sets out [what a payroll adviser does for employers](https://www.apexhrllc.co.uk/what-does-a-payroll-advisor-do-uk/).",
     businessOutcomes: [
       "Better-controlled payroll in each country you pay staff",
       "Cleaner data flows between HR and every payroll provider",
@@ -1226,6 +1239,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "permanent recruitment",
     heroSummary: "Permanent hiring in the countries where you need people, with role scoping, sourcing and assessment shaped by each local talent market.",
     employerChallenge: "Hiring permanently in a country you know less well is harder: salary expectations, notice periods, job titles and the best places to find candidates all differ by market. A process built for your home country can miss good people or make offers that do not land.",
+    furtherReading: "For a step-by-step view of a permanent hire, see our UK guide to [how the permanent hiring process works](https://www.apexhrllc.co.uk/permanent-recruitment-solutions-how-the-hiring-process-works-in-the-uk/).",
     businessOutcomes: [
       "Candidates sourced through the channels that work in each country",
       "Offers pitched against local salary, benefit and notice-period norms",
@@ -1344,7 +1358,7 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "Permanent recruitment, executive search or contract staffing?",
           paragraphs: [
-            "Permanent recruitment suits most ongoing roles. Senior or confidential appointments are better served by [executive search](/services/executive-search-firm/); time-limited needs by [contract staffing](/services/contract-staffing-firm/); and planned entry-level intakes by [graduate schemes and early careers design](/services/graduate-schemes-and-early-careers-design-firm/). Our guide to [contract staffing vs permanent staffing](/contract-staffing-vs-permanent-staffing/) compares the two in more detail, and the [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm/) overview shows how they fit together.",
+            "Permanent recruitment suits most ongoing roles. Senior or confidential appointments are better served by [executive search](/services/executive-search-firm/); time-limited needs by [contract staffing](/services/contract-staffing-firm/); and planned entry-level intakes by [graduate schemes and early careers design](/services/graduate-schemes-and-early-careers-design-firm/). Our guide to [contract staffing vs permanent staffing](https://www.apexhrllc.co.uk/contract-staffing-vs-permanent-staffing-which-hiring-model-is-right-for-your-business/) compares the two in more detail, and the [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm/) overview shows how they fit together.",
           ],
         },
       ],
@@ -1354,7 +1368,7 @@ export const serviceContent: ServiceContent[] = [
         title: "Permanent recruitment solutions: how the hiring process works in the UK",
         path: "/permanent-recruitment-solutions-how-the-hiring-process-works-in-the-uk/",
       },
-      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing/" },
+      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing-which-hiring-model-is-right-for-your-business/" },
     ],
     legalReviewRequired: true,
   },
@@ -1365,6 +1379,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "executive search",
     heroSummary: "Confidential search for country heads, regional leaders and executives, mapping talent across borders as well as in the market where the role sits.",
     employerChallenge: "International leadership roles often draw on a small pool of people with the right mix of market knowledge, language and experience. The best candidates may sit in another country or a competitor, and a wrong appointment far from head office is hard to spot and expensive to correct.",
+    furtherReading: "Our article explains [what an executive search consultant does](https://www.apexhrllc.co.uk/what-does-an-executive-search-consultant-do/) during a senior appointment.",
     businessOutcomes: [
       "A search that reaches leaders in the region, not only in one city",
       "Candidates assessed for managing teams far from head office and across cultures",
@@ -1447,7 +1462,7 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "Executive search vs traditional recruitment",
           paragraphs: [
-            "Traditional recruitment advertises a vacancy and selects from the people who respond. Executive search maps the whole market for a role, approaches the people best placed to do it and assesses them in depth against a leadership brief. It takes longer and costs more per hire, which is why it is reserved for appointments where the impact of a wrong decision is high. Our article on [executive search vs a recruitment agency](/executive-search-vs-recruitment-agency-which-is-better-for-senior-hires/) compares the two for senior hires.",
+            "Traditional recruitment advertises a vacancy and selects from the people who respond. Executive search maps the whole market for a role, approaches the people best placed to do it and assesses them in depth against a leadership brief. It takes longer and costs more per hire, which is why it is reserved for appointments where the impact of a wrong decision is high. Our article on [executive search vs a recruitment agency](https://www.apexhrllc.co.uk/executive-search-vs-recruitment-agency-which-is-better-for-senior-hires/) compares the two for senior hires.",
           ],
         },
         {
@@ -1498,6 +1513,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "contract staffing",
     heroSummary: "Interim, contract and fixed-term talent for projects and gaps in the countries where you operate, with care over how each person is engaged.",
     employerChallenge: "Project and interim work often comes up in markets where you have no recruiter network, and the rules on engaging contractors vary sharply between countries. A contractor set-up that is routine in one country can be treated as disguised employment in another.",
+    furtherReading: "Read our article on [when a business should use contract staffing](https://www.apexhrllc.co.uk/when-should-a-business-use-contract-staffing/) for the benefits, risks and typical use cases.",
     businessOutcomes: [
       "Faster access to interim and contract talent in each market",
       "Resourcing that can scale up or down by country and project",
@@ -1570,7 +1586,7 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "When contract staffing makes sense",
           paragraphs: [
-            "Common reasons include project delivery that needs specialist skills, cover for parental leave or long-term absence, seasonal or uncertain demand, interim leadership during a restructure or permanent search, and testing a new role before committing to it. Our article on [when to use contract staffing](/when-to-use-contract-staffing/) looks at the benefits and risks in more detail.",
+            "Common reasons include project delivery that needs specialist skills, cover for parental leave or long-term absence, seasonal or uncertain demand, interim leadership during a restructure or permanent search, and testing a new role before committing to it. Our article on [when to use contract staffing](https://www.apexhrllc.co.uk/when-should-a-business-use-contract-staffing/) looks at the benefits and risks in more detail.",
           ],
         },
         {
@@ -1600,14 +1616,14 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "Contract staffing vs permanent staffing",
           paragraphs: [
-            "Contract staffing trades a higher day rate for speed, flexibility and no long-term commitment; permanent hiring builds lasting capability and knowledge. Read our comparison of [contract staffing vs permanent staffing](/contract-staffing-vs-permanent-staffing/), or see [permanent recruitment](/services/permanent-recruitment-firm/) and the wider [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm/) services.",
+            "Contract staffing trades a higher day rate for speed, flexibility and no long-term commitment; permanent hiring builds lasting capability and knowledge. Read our comparison of [contract staffing vs permanent staffing](https://www.apexhrllc.co.uk/contract-staffing-vs-permanent-staffing-which-hiring-model-is-right-for-your-business/), or see [permanent recruitment](/services/permanent-recruitment-firm/) and the wider [recruitment and talent acquisition](/services/recruitment-and-talent-acquisition-firm/) services.",
           ],
         },
       ],
     },
     relatedInsights: [
-      { title: "When to use contract staffing: benefits and risks", path: "/when-to-use-contract-staffing/" },
-      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing/" },
+      { title: "When to use contract staffing: benefits and risks", path: "/when-should-a-business-use-contract-staffing/" },
+      { title: "Contract staffing vs permanent staffing: key differences", path: "/contract-staffing-vs-permanent-staffing-which-hiring-model-is-right-for-your-business/" },
     ],
     legalReviewRequired: true,
   },
@@ -1618,6 +1634,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "recruitment process outsourcing",
     heroSummary: "An outsourced recruitment function for employers hiring at volume in several countries, with one process, one standard and one set of reports.",
     employerChallenge: "When hiring runs in several countries at once, each market tends to build its own process, agencies and reporting. Candidate experience varies, costs are hard to compare and head office cannot see where hiring is stuck.",
+    furtherReading: "Our article explains [what recruitment process outsourcing is and how it works](https://www.apexhrllc.co.uk/recruitment-process-outsourcing-rpo/).",
     businessOutcomes: [
       "Recruitment capacity that scales by country and hiring wave",
       "A consistent candidate experience across markets",
@@ -1695,13 +1712,13 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "RPO delivery models",
           paragraphs: [
-            "End-to-end RPO takes on the full recruitment lifecycle, from workforce and hiring plans through sourcing, assessment and offer to onboarding handover. Project RPO covers a defined hiring campaign with a start and end date. Selective or hybrid RPO outsources specific stages or role families while the internal team keeps others. Our introduction to [what recruitment process outsourcing is](/recruitment-process-outsourcing-rpo/) covers the basics.",
+            "End-to-end RPO takes on the full recruitment lifecycle, from workforce and hiring plans through sourcing, assessment and offer to onboarding handover. Project RPO covers a defined hiring campaign with a start and end date. Selective or hybrid RPO outsources specific stages or role families while the internal team keeps others. Our introduction to [what recruitment process outsourcing is](https://www.apexhrllc.co.uk/recruitment-process-outsourcing-rpo/) covers the basics.",
           ],
         },
         {
           heading: "RPO vs a traditional recruitment agency",
           paragraphs: [
-            "An agency fills individual vacancies, usually on a contingency fee, and represents its own brand to candidates. An RPO team works under your brand, owns the process and the data, and is measured on the overall hiring programme rather than individual placements. See our comparison of [RPO vs a recruitment agency](/rpo-vs-recruitment-agency/) for scaling teams.",
+            "An agency fills individual vacancies, usually on a contingency fee, and represents its own brand to candidates. An RPO team works under your brand, owns the process and the data, and is measured on the overall hiring programme rather than individual placements. See our comparison of [RPO vs a recruitment agency](https://www.apexhrllc.co.uk/rpo-vs-recruitment-agency/) for scaling teams.",
           ],
         },
         {
@@ -1743,6 +1760,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "graduate scheme design",
     heroSummary: "Graduate and early-careers programmes designed to run across countries, with fair assessment and a shared development path for every intake.",
     employerChallenge: "Graduate markets differ by country: academic calendars, qualifications, national service schemes and expectations of a first job all vary. Employers who copy one country's programme elsewhere often get poor applications, uneven assessment and early leavers.",
+    furtherReading: "For a worked example in one market, see our UK guide to [designing a graduate scheme that attracts and retains talent](https://www.apexhrllc.co.uk/design-graduate-scheme-attracts-retains-uk-talent/).",
     businessOutcomes: [
       "A fair assessment process that works for applicants from different education systems",
       "A shared programme structure with local timing and entry routes",
@@ -1819,7 +1837,7 @@ export const serviceContent: ServiceContent[] = [
         {
           heading: "Start with workforce needs, not intake numbers",
           paragraphs: [
-            "Begin with the roles and capabilities the organisation will need in three to five years, then decide how many early-career hires that implies and which entry routes fit: graduate programmes, apprenticeships, internships or school-leaver roles. Our comparison of [graduate schemes vs apprenticeships](/graduate-schemes-vs-apprenticeships/) sets out the trade-offs.",
+            "Begin with the roles and capabilities the organisation will need in three to five years, then decide how many early-career hires that implies and which entry routes fit: graduate programmes, apprenticeships, internships or school-leaver roles. Our comparison of [graduate schemes vs apprenticeships](https://www.apexhrllc.co.uk/graduate-schemes-vs-apprenticeships/) sets out the trade-offs.",
           ],
         },
         {
@@ -1869,6 +1887,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "redundancy and restructuring support",
     heroSummary: "HR support for restructuring across several countries, planning one fair process while respecting each market's consultation and notice rules.",
     employerChallenge: "A restructuring that touches several countries runs into different rules on consultation, notice, severance and the role of works councils or unions. Announcing the same plan everywhere on the same day can breach local requirements and damage trust with the people who stay.",
+    furtherReading: "For how the process runs in one country, see our UK guide to [the redundancy process step by step](https://www.apexhrllc.co.uk/redundancy-process-in-the-uk-an-employers-step-by-step-hr-guide/); other countries set their own rules.",
     businessOutcomes: [
       "A group-wide plan with a country-by-country timeline",
       "Better-documented processes in each affected market",
@@ -1932,6 +1951,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "TUPE advisory",
     heroSummary: "HR support for business transfers in any country, including UK TUPE (Transfer of Undertakings (Protection of Employment)) transfers and transfers under the EU Acquired Rights Directive or similar local rules, covering process, communication and integration.",
     employerChallenge: "Cross-border deals and outsourcing contracts can move employees between employers in several countries at once. Whether staff transfer automatically, on what terms and with what consultation depends on local law, so one transaction can involve several different transfer regimes.",
+    furtherReading: "Our UK article gives a [TUPE transfer checklist for before, during and after a business transfer](https://www.apexhrllc.co.uk/tupe-transfer-checklist-hr-steps-before-during-and-after-a-business-transfer-in-uk/).",
     businessOutcomes: [
       "A transfer plan that shows what applies in each country",
       "Less uncertainty for employees moving to a new employer",
@@ -2051,6 +2071,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "workplace mediation",
     heroSummary: "Facilitated mediation for conflict between colleagues or teams, including disputes in remote and cross-cultural teams, led by someone outside your reporting lines.",
     employerChallenge: "In international teams, conflict is often fed by distance, time zones and different expectations about directness and hierarchy. Left alone, it affects performance and retention long before anyone raises a formal complaint.",
+    furtherReading: "Our UK article on [what employee relations means in HR](https://www.apexhrllc.co.uk/what-is-employee-relations-in-hr-a-guide-for-uk-employers/) explains where mediation fits.",
     businessOutcomes: [
       "A structured route to discussing conflict and working towards resolution",
       "A chance to settle disputes before they turn into formal grievances",
@@ -2113,6 +2134,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "employment tribunal HR support",
     heroSummary: "HR evidence and process support for employers facing an employment tribunal, labour court or other employment claim in any country, working alongside your lawyers.",
     employerChallenge: "Employment claims are heard by different bodies in different countries, from tribunals and labour courts to conciliation services. When a claim arrives in an overseas office, the HR records needed to respond may be scattered, incomplete or in another language.",
+    furtherReading: "Our UK article covers [how HR teams can reduce tribunal risk before a dispute escalates](https://www.apexhrllc.co.uk/how-hr-teams-can-reduce-employment-tribunal-risk-before-a-dispute-escalates-in-uk/).",
     businessOutcomes: [
       "An organised HR record to support your legal team",
       "Less pressure on local managers during proceedings",
@@ -2231,6 +2253,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "industrial relations support",
     heroSummary: "Support preparing for negotiations with trade unions, works councils and other employee representatives, in countries with very different industrial relations systems.",
     employerChallenge: "Industrial relations work differently from one country to the next: sector-wide bargaining in some, works councils with consultation rights in others, and company-level union recognition elsewhere. Employers entering a new market often discover these obligations only when a change is already planned.",
+    furtherReading: "For background, read our UK guide to [what industrial relations means in HR](https://www.apexhrllc.co.uk/what-is-industrial-relations-in-hr-a-guide-for-uk-employers/).",
     businessOutcomes: [
       "Better-prepared negotiation and consultation positions",
       "More consistent engagement with representatives across countries",
@@ -2535,6 +2558,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "M&A people due diligence",
     heroSummary: "People due diligence and integration support for Mergers and Acquisitions (M&A), including cross-border deals where the target employs people in several countries.",
     employerChallenge: "In a cross-border deal, workforce risk sits in different employment laws, contracts, benefit plans and union or works council arrangements in each country. It is often under-assessed before signing and then surfaces as culture clashes, duplicated roles and key people leaving after completion.",
+    furtherReading: "Our UK article gives an [HR due diligence checklist for mergers and acquisitions](https://www.apexhrllc.co.uk/hr-due-diligence-checklist-for-mergers-and-acquisitions-in-uk/).",
     businessOutcomes: [
       "A country-by-country view of people risk before the deal",
       "An integration plan that covers each country involved",
@@ -2743,6 +2767,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "reward strategy",
     heroSummary: "A reward strategy for employers working across countries: what should be global, what should follow local practice, and how it all supports the business.",
     employerChallenge: "International reward often grows country by country, with each market adding its own allowances, bonuses and benefits. The result is hard to explain, hard to budget and hard to reconcile with one company culture.",
+    furtherReading: "Our article explains [what reward strategy is and why it matters](https://www.apexhrllc.co.uk/what-is-reward-strategy-in-hrm-and-why-does-it-matter-in-uk/).",
     businessOutcomes: [
       "A clear position on which reward elements are global and which are local",
       "Reward that supports hiring and retention in each market",
@@ -3238,6 +3263,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "performance management design",
     heroSummary: "A performance process that works across your countries, with shared principles and room for local practice, consultation and language.",
     employerChallenge: "Performance management often looks different in every country: one office rates people, another does not, and a third has to consult a works council before changing anything. Head office cannot compare performance or link it to pay and development with confidence.",
+    furtherReading: "For practical advice on one part of the cycle, read [how to run an effective end-of-year performance review](https://www.apexhrllc.co.uk/how-to-run-an-effective-end-of-year-performance-review/).",
     businessOutcomes: [
       "One performance approach used across countries",
       "More consistent performance decisions between markets",
@@ -3806,6 +3832,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "HRIS implementation",
     heroSummary: "Support implementing an HRIS across several countries, so one system handles each market's data, language and local HR rules.",
     employerChallenge: "A Human Resources Information System (HRIS) rolled out across countries has to cope with different leave rules, payroll interfaces, languages, data protection laws and ways of working. Projects that configure for head office first often stall when they reach the other markets.",
+    furtherReading: "Our guide walks through [the HRIS implementation process step by step](https://www.apexhrllc.co.uk/hris-implementation-process-a-step-by-step-guide-for-uk-hr-teams/).",
     businessOutcomes: [
       "A better-planned rollout across countries",
       "Group HR processes reviewed, with local variations defined",
@@ -3941,6 +3968,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "people analytics and HR dashboards",
     heroSummary: "People analytics that bring workforce data from every country into one view, with dashboards leaders can trust and compare.",
     employerChallenge: "International employers often hold HR data in different systems, formats and definitions in each country. Headcount, turnover and absence are counted differently, so group figures are slow to produce and hard to compare.",
+    furtherReading: "Our article explains [what people analytics is and how HR can use it](https://www.apexhrllc.co.uk/what-is-people-analytics-and-how-can-hr-use-it-in-uk/).",
     businessOutcomes: [
       "Workforce figures defined the same way in every country",
       "Dashboards leaders and country managers use",
@@ -4013,6 +4041,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "digital HR transformation",
     heroSummary: "Digital HR transformation for organisations across several countries, modernising processes, systems and HR service delivery at a pace each market can sustain.",
     employerChallenge: "International HR often runs on a mix of local systems, email and paper, with each country solving the same problems differently. Transformation programmes that try to change everything at once tend to stall in the markets furthest from head office.",
+    furtherReading: "Our article compares [digital and traditional HR and what changes during a transformation](https://www.apexhrllc.co.uk/digital-hr-vs-traditional-hr-in-uk-what-changes-during-hr-transformation/).",
     businessOutcomes: [
       "Less manual HR administration across countries",
       "Technology and processes adopted in every market",
@@ -4218,6 +4247,7 @@ export const serviceContent: ServiceContent[] = [
     primaryKeyword: "strategic workforce planning",
     heroSummary: "Workforce planning for international businesses: how many people you need, with which skills, and in which countries to build them.",
     employerChallenge: "For international employers, workforce planning is also a location decision. Skills availability, labour costs, work-permit rules and workforce nationalisation requirements in markets such as Saudi Arabia and the UAE all shape where roles can realistically be filled.",
+    furtherReading: "For a worked approach, see our UK guide to [building a workforce plan](https://www.apexhrllc.co.uk/how-to-build-a-workforce-plan-in-the-uk/).",
     businessOutcomes: [
       "A clearer view of future workforce needs by country",
       "Better-informed decisions on where to locate roles and teams",
