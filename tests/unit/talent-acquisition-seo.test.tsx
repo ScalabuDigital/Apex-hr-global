@@ -29,8 +29,8 @@ const VERIFIED_INSIGHT_PATHS = new Set([
   "/rpo-vs-recruitment-agency/",
   "/recruitment-process-outsourcing-rpo/",
   "/permanent-recruitment-solutions-how-the-hiring-process-works-in-the-uk/",
-  "/contract-staffing-vs-permanent-staffing/",
-  "/when-to-use-contract-staffing/",
+  "/contract-staffing-vs-permanent-staffing-which-hiring-model-is-right-for-your-business/",
+  "/when-should-a-business-use-contract-staffing/",
   "/executive-search-vs-recruitment-agency-which-is-better-for-senior-hires/",
   "/what-does-an-executive-search-consultant-do/",
   "/design-graduate-scheme-attracts-retains-uk-talent/",
@@ -128,6 +128,9 @@ describe("Talent acquisition cluster — internal linking", () => {
       for (const { href } of extractInlineLinks(text)) {
         if (href.startsWith("/")) {
           if (!href.endsWith("/") || !isKnownInternalPath(href)) failures.push(href);
+        } else if (new URL(href).hostname === "www.apexhrllc.co.uk") {
+          // Articles are hosted on the UK site.
+          if (!VERIFIED_INSIGHT_PATHS.has(new URL(href).pathname)) failures.push(href);
         } else if (!ALLOWED_EXTERNAL_HOSTS.has(new URL(href).hostname)) {
           failures.push(href);
         }
@@ -203,7 +206,10 @@ describe("Talent acquisition cluster — rendered pages", () => {
     const h3s = [...container.querySelectorAll("h3")].map((h) => h.textContent);
     for (const section of content.guide!.sections) expect(h3s).toContain(section.heading);
     const hrefs = hrefsOf(container);
-    for (const insight of content.relatedInsights!) expect(hrefs).toContain(noSlash(insight.path));
+    // Articles are hosted on the UK site, so related insights link there.
+    for (const insight of content.relatedInsights!) {
+      expect(hrefs).toContain(noSlash(`https://www.apexhrllc.co.uk${insight.path}`));
+    }
     expect(container.textContent).not.toMatch(/\]\(/);
     for (const anchor of container.querySelectorAll('a[href^="https://"]')) {
       expect(anchor.getAttribute("rel")).toBe("noopener noreferrer");

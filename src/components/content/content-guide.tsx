@@ -7,6 +7,12 @@ import { StaggerContainer, StaggerItem } from "@/components/motion/stagger";
 import { InlineLinkText } from "@/components/content/inline-link-text";
 import { cn } from "@/lib/utils";
 import type { ContentGuide, RelatedInsightLink } from "@/types/content";
+import { articleHref } from "@/lib/wordpress/config";
+
+/** Articles live on the UK site; like other off-site links they open in a new tab. */
+function externalLinkProps(href: string) {
+  return href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+}
 
 interface ContentGuideBandProps {
   guide: ContentGuide;
@@ -73,7 +79,8 @@ export function RelatedInsightsPanel({ insights }: { insights: RelatedInsightLin
         {insights.map((insight) => (
           <li key={insight.path}>
             <Link
-              href={insight.path}
+              href={articleHref(insight.path)}
+              {...externalLinkProps(articleHref(insight.path))}
               className="inline-flex items-start gap-2 text-body font-semibold text-navy underline-offset-4 hover:text-gold-ink hover:underline"
             >
               {insight.title}
@@ -94,7 +101,8 @@ export function RelatedInsightsList({ insights }: { insights: RelatedInsightLink
         {insights.map((insight) => (
           <StaggerItem key={insight.path} as="li" className="border-t border-border-subtle first:border-t-0">
             <Link
-              href={insight.path}
+              href={articleHref(insight.path)}
+              {...externalLinkProps(articleHref(insight.path))}
               className="flex items-center justify-between gap-4 py-4 font-semibold text-navy hover:text-gold-ink"
             >
               {insight.title}

@@ -74,13 +74,14 @@ export default function SectorsPage() {
               <RevealHeading>
                 <SectionKicker tone="dark">Sector expertise</SectionKicker>
                 <h1 className="max-w-2xl font-display text-display font-bold text-white">
-                  People solutions shaped for your world
+                  Sector expertise for employers across borders
                 </h1>
               </RevealHeading>
               <FadeUp delay={0.15} className="flex flex-col gap-6">
                 <p className="max-w-lg text-lead text-white/70">
-                  Every industry has its own pressures, skills gaps and compliance demands. Apex HR
-                  combines specialist sector knowledge with practical people expertise.
+                  A hospital group in Riyadh, a fintech in Lagos and a manufacturer in Germany face
+                  different labour markets and rules. Apex HR brings sector knowledge to each country
+                  you hire and employ in.
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
                   <LinkButton href="#sector-directory" variant="primary" surface="dark">
@@ -115,7 +116,7 @@ export default function SectorsPage() {
               <div className="relative z-10 rounded-md bg-cream px-10 py-7 text-center shadow-(--shadow-modal)">
                 <p className="font-display text-display font-bold text-navy">{sectors.length}</p>
                 <p className="mt-2 max-w-44 text-small text-text-secondary">
-                  sectors supported by one connected HR partner
+                  sectors supported across Africa, North America, Europe and the Middle East
                 </p>
               </div>
             </SlideInRight>
@@ -127,17 +128,17 @@ export default function SectorsPage() {
             <div>
               <SectionKicker tone="light">Find your sector</SectionKicker>
               <h2 className="mt-4 max-w-xl font-display text-h1 font-bold text-navy">
-                Expertise that understands the context
+                Your sector, in the markets you operate in
               </h2>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <p className="text-body text-text-secondary">
-                Instead of presenting every industry as an identical text box, explore the
-                challenges that matter most in your environment.
+                Each sector page sets out the hiring and people challenges employers in that industry
+                face, and how they change between regions.
               </p>
               <p className="text-body text-text-secondary">
-                Filter by category, then follow a sector through to tailored services and a
-                direct conversation.
+                Filter by category, then follow a sector to the services and countries that matter
+                for your organisation.
               </p>
             </div>
           </RevealHeading>
@@ -151,7 +152,7 @@ export default function SectorsPage() {
               <RevealHeading>
                 <SectionKicker tone="dark">Sector spotlight</SectionKicker>
                 <h2 className="max-w-lg font-display text-h1 font-bold text-white">
-                  Healthcare needs more than faster hiring.
+                  Healthcare staffing is a global market.
                 </h2>
               </RevealHeading>
               {healthCare && (
@@ -174,9 +175,9 @@ export default function SectorsPage() {
             </div>
             <SlideInRight className="relative flex min-h-64 items-end bg-linear-to-br from-navy via-slate to-gold/40 p-8 sm:p-10 lg:p-12">
               <div className="w-full rounded-md border border-white/20 bg-navy/70 p-5 backdrop-blur-sm">
-                <p className="font-display text-h4 font-bold text-white">Specialist people support</p>
+                <p className="font-display text-h4 font-bold text-white">International clinical hiring</p>
                 <p className="mt-1 text-small text-white/70">
-                  From vacancy pressure to long-term workforce resilience
+                  From licensing and relocation to long-term workforce planning
                 </p>
               </div>
             </SlideInRight>
@@ -191,8 +192,8 @@ export default function SectorsPage() {
         <RevealHeading>
           <h3 className="font-display text-h2 font-bold text-navy">Don&apos;t see your sector?</h3>
           <p className="mt-2 max-w-md text-body text-navy/80">
-            Tell us about your workforce challenge. Our team will connect you with the right
-            combination of HR, recruitment and people expertise.
+            Tell us your industry and the countries you operate in. We will put together the HR,
+            recruitment and advisory support that fits.
           </p>
         </RevealHeading>
         <FadeUp delay={0.15} className="shrink-0">

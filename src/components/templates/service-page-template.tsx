@@ -8,6 +8,7 @@ import { EmptyEditorialState } from "@/components/content/empty-editorial-state"
 import { CaseStudyCard } from "@/components/content/case-study-card";
 import { getCaseStudiesForService, toCaseStudyPreview } from "@/content/case-studies-data";
 import { ContentGuideBand, RelatedInsightsPanel } from "@/components/content/content-guide";
+import { InlineLinkText } from "@/components/content/inline-link-text";
 import { RevealHeading } from "@/components/motion/reveal-heading";
 import { FadeUp } from "@/components/motion/fade-up";
 import { SlideInRight } from "@/components/motion/slide-in";
@@ -161,6 +162,11 @@ export function ServicePageTemplate({ title, breadcrumbTrail, service, showForEm
               </RevealHeading>
               <FadeUp delay={0.15}>
                 <p className="mt-4 max-w-lg text-body-lg text-text-secondary">{service.employerChallenge}</p>
+                {service.furtherReading && (
+                  <p className="mt-4 max-w-lg text-body text-text-secondary">
+                    <InlineLinkText text={service.furtherReading} />
+                  </p>
+                )}
               </FadeUp>
             </div>
 

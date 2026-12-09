@@ -38,21 +38,21 @@ const startPaths = [
   {
     icon: BriefcaseBusiness,
     title: "Search live roles",
-    detail: "Browse current opportunities across HR, people, leadership and specialist functions.",
+    detail: "Browse current vacancies with employers across Africa, North America, Europe and the Middle East.",
     href: routes.jobs.path,
     linkLabel: "View vacancies",
   },
   {
     icon: FileUser,
     title: "Share your CV",
-    detail: "Tell us what you're looking for and we'll keep you in mind for suitable future roles.",
+    detail: "Tell us the roles and countries you would consider, and whether you are open to relocating.",
     href: routes.talentPool.path,
     linkLabel: "Join the talent pool",
   },
   {
     icon: Compass,
     title: "Talk through your next step",
-    detail: "Get practical guidance on your CV, interviews and wider career strategy from an adviser.",
+    detail: "Talk to an adviser about your CV, interviews and moving into a new market or country.",
     href: routes.contact.path,
     linkLabel: "Talk to an adviser",
   },
@@ -60,34 +60,34 @@ const startPaths = [
 
 const processSteps = [
   {
-    title: "We get to know you",
-    detail: "Your experience matters, but so do your ambitions, priorities and preferred way of working.",
+    title: "We learn what you want",
+    detail: "Your experience, the countries you would work in, your right-to-work position and the kind of role you want next.",
   },
   {
-    title: "We share the right opportunities",
-    detail: "You receive relevant role context and an honest view of the employer and process.",
+    title: "We match you to real roles",
+    detail: "You hear about vacancies that fit, with an honest view of the employer, the location and what the package includes.",
   },
   {
-    title: "We prepare you properly",
-    detail: "Practical guidance helps you approach interviews with clarity and confidence.",
+    title: "We prepare you for each interview",
+    detail: "Including video interviews across time zones and what employers in that country tend to expect.",
   },
   {
-    title: "We stay connected",
-    detail: "Support continues through offer, onboarding and your next career chapter.",
+    title: "We stay in touch after the offer",
+    detail: "Through notice periods, relocation questions and your first weeks in the role.",
   },
 ];
 
 const promises = [
-  "Honest conversations about role fit, expectations and progression.",
-  "Your details handled responsibly and only shared with your agreement.",
-  "Clear process updates so you always understand what comes next.",
-  "A long-term relationship that goes beyond one application.",
+  "Straight answers about the role, the location and the package.",
+  "Your CV is never shared with an employer without your agreement.",
+  "Updates at each stage, whichever time zone you are in.",
+  "Honesty about visas and work permits: we explain what an employer offers and never promise a permit.",
 ];
 
 const resources = [
-  { icon: FileText, title: "Build a stronger CV", detail: "Structure your experience clearly and make your value easier to see." },
-  { icon: MessagesSquare, title: "Prepare for interviews", detail: "Turn examples from your career into focused, credible answers." },
-  { icon: RouteIcon, title: "Plan your next move", detail: "Clarify the environment, scope and progression you want next." },
+  { icon: FileText, title: "Write a CV for the country", detail: "CV conventions differ between markets, from length to personal details. Match the format to where you are applying." },
+  { icon: MessagesSquare, title: "Interview across borders", detail: "Prepare clear examples from your career and test your set-up for video interviews." },
+  { icon: RouteIcon, title: "Weigh up a move abroad", detail: "Think through pay, cost of living, family needs and the right to work before you commit." },
 ];
 
 /**
@@ -127,7 +127,7 @@ export default function ForCandidatesPage() {
               <RevealHeading>
                 <SectionKicker tone="dark">For candidates</SectionKicker>
                 <h1 className="mt-4 max-w-xl font-display text-display font-bold text-white">
-                  Make your next move count
+                  Find your next role, at home or abroad
                 </h1>
               </RevealHeading>
               <FadeUp delay={0.15} className="flex flex-col gap-6">
@@ -151,7 +151,7 @@ export default function ForCandidatesPage() {
               </div>
 
               <div className="relative z-10 flex flex-wrap justify-center gap-3">
-                {["HR & People", "Recruitment", "Leadership", "Specialist roles"].map((label) => (
+                {["Africa", "North America", "Europe", "Middle East"].map((label) => (
                   <span
                     key={label}
                     className="inline-flex items-center rounded-full border border-white/15 bg-white/8 px-4 py-2 text-small font-semibold text-white"
@@ -164,7 +164,7 @@ export default function ForCandidatesPage() {
               <div className="relative z-10 flex flex-col items-center gap-2 rounded-md bg-cream px-10 py-7 text-center shadow-(--shadow-modal)">
                 <Compass aria-hidden="true" className="h-7 w-7 text-navy" />
                 <p className="mt-1 font-display text-h4 font-bold text-navy">One recruiter</p>
-                <p className="max-w-44 text-small text-text-secondary">All the way from search to your first day</p>
+                <p className="max-w-44 text-small text-text-secondary">From first call to first day, in any of our countries</p>
               </div>
             </SlideInRight>
           </header>
@@ -178,8 +178,8 @@ export default function ForCandidatesPage() {
                 </h2>
               </div>
               <p className="text-body text-text-secondary">
-                Whether you&apos;re actively searching or simply open to the right conversation,
-                there&apos;s an easy way to stay connected.
+                Looking now or open to the right move later, in your own country or another one,
+                there is a way to stay connected.
               </p>
             </RevealHeading>
 
@@ -215,10 +215,9 @@ export default function ForCandidatesPage() {
             <FadeUp delay={0.15}>
               <div className="mt-10 flex flex-col items-start gap-6 rounded-md border border-dashed border-white/25 p-8 sm:flex-row sm:items-center sm:justify-between">
                 <p className="max-w-xl text-body text-white/70">
-                  The searchable jobs archive is being built out as the recruitment platform
-                  develops: no vacancies are listed here until they&apos;re genuine, live roles.
-                  In the meantime, search current vacancies directly or join the talent pool to
-                  hear about suitable roles as they arise.
+                  The Job Board lists only genuine, live vacancies, filtered by country and
+                  working arrangement. If nothing fits today, join the talent pool and tell us
+                  where you would like to work.
                 </p>
                 <div className="flex shrink-0 flex-wrap gap-4">
                   <LinkButton href={routes.jobs.path} variant="primary" surface="dark">
@@ -242,8 +241,8 @@ export default function ForCandidatesPage() {
               </RevealHeading>
               <FadeUp delay={0.15}>
                 <p className="mt-4 max-w-md text-body text-text-secondary">
-                  Clear communication, useful feedback and thoughtful role matching, from the
-                  first conversation to your first day.
+                  Whether you are applying at home or moving countries, you get clear communication
+                  and useful feedback at every stage.
                 </p>
               </FadeUp>
             </div>
@@ -310,8 +309,8 @@ export default function ForCandidatesPage() {
                 </h2>
               </div>
               <p className="text-body text-text-secondary">
-                Short, practical resources designed to help you present your experience and
-                make better career decisions.
+                Practical pointers for presenting your experience to employers in different
+                countries and deciding whether a move is right for you.
               </p>
             </RevealHeading>
 
@@ -356,7 +355,7 @@ export default function ForCandidatesPage() {
       <div className="flex flex-col gap-6 bg-gold p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10 lg:p-14">
         <RevealHeading>
           <h3 className="font-display text-h2 font-bold text-navy">
-            Ready for a role that feels like real progress?
+            Ready for your next role, wherever it is?
           </h3>
         </RevealHeading>
         <FadeUp delay={0.15} className="shrink-0">

@@ -106,12 +106,12 @@ describe("Final eight services — catalogue integrity", () => {
     const content = serviceContent.find((c) => c.slug === "hris-implementation-firm")!;
     expect(content.faqs[0].answer.toLowerCase()).not.toMatch(/\bindependent\b/);
     expect(content.heroSummary).toBe(
-      "Practical support implementing a new HRIS, so the rollout actually improves how HR data and processes work.",
+      "Support implementing an HRIS across several countries, so one system handles each market's data, language and local HR rules.",
     );
     expect(content.whatItIncludes).toEqual([
-      "Requirements gathering and process review",
-      "Implementation planning and project support",
-      "Support with data migration and go-live",
+      "Requirements and process review in each country",
+      "Implementation planning, including the order of country rollouts",
+      "Support with data migration, local configuration and go-live",
     ]);
   });
 
