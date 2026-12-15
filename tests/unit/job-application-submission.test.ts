@@ -300,6 +300,18 @@ describe("WordPress application submission", () => {
     expect(fetchMock.mock.calls.every(([url]) => !String(url).includes("supabase"))).toBe(true);
   });
 
+  it("submits without a Cloudflare check when this site has no Turnstile secret", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "");
+    const fetchMock = mockSuccessfulFetch();
+
+    await expect(submitJobApplication(buildForm({ turnstileToken: "" }), "")).resolves.toEqual({
+      duplicate: false,
+      applicationId: applicationUuid,
+    });
+    expect(fetchMock.mock.calls.some(([url]) => String(url).includes("challenges.cloudflare.com"))).toBe(false);
+    expect(fetchMock.mock.calls.some(([url]) => String(url).endsWith("/apex-hr/v1/applications"))).toBe(true);
+  });
+
   it("maps WordPress authentication and validation failures to safe candidate messages", async () => {
     const errorLog = vi.spyOn(console, "error").mockImplementation(() => {});
     const fetchMock = vi.fn(async (input: RequestInfo | URL) => {
