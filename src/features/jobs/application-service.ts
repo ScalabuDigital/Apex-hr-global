@@ -131,6 +131,18 @@ function parseSubmission(formData: FormData): ApplicationSubmission {
   };
 }
 
+/**
+ * Whether submissions on this site must pass a Cloudflare Turnstile check.
+ * The global site launched without a Turnstile widget for its domain (user
+ * decision, 15 December 2026), so the check is on only when a secret key is
+ * configured; the honeypot field, same-origin check and WordPress-side
+ * validation still apply either way. Setting TURNSTILE_SECRET_KEY together
+ * with NEXT_PUBLIC_TURNSTILE_SITE_KEY switches the check back on.
+ */
+export function isTurnstileRequired(): boolean {
+  return Boolean(process.env.TURNSTILE_SECRET_KEY);
+}
+
 export async function verifyTurnstile(token: string, ipAddress: string): Promise<void> {
   const secret = process.env.TURNSTILE_SECRET_KEY;
   if (!secret) {
@@ -307,11 +319,13 @@ export async function submitJobApplication(formData: FormData, ipAddress: string
     throw new ApplicationServiceError(cvError, 400, message);
   }
 
-  const token = requiredText(formData, "turnstileToken", 2_048);
-  if (!token) {
-    throw new ApplicationServiceError("security-check-failed", 400, "Complete the security check before submitting your application.");
+  if (isTurnstileRequired()) {
+    const token = requiredText(formData, "turnstileToken", 2_048);
+    if (!token) {
+      throw new ApplicationServiceError("security-check-failed", 400, "Complete the security check before submitting your application.");
+    }
+    await verifyTurnstile(token, ipAddress);
   }
-  await verifyTurnstile(token, ipAddress);
 
   const vacancy = await getVacancyBySlug(submission.vacancySlug);
   if (!vacancy || vacancy.id !== submission.vacancyId || !isVacancyOpen(vacancy)) {

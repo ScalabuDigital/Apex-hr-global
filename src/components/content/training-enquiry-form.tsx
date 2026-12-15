@@ -58,7 +58,7 @@ export function TrainingEnquiryForm({ audience, programmeOptions, defaultProgram
     event.preventDefault();
     if (sending) return;
     setStatus(null);
-    if (!turnstileToken) {
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setStatus({ kind: "error", text: "Please complete the security check, then press the button again." });
       return;
     }
@@ -228,7 +228,7 @@ export function TrainingEnquiryForm({ audience, programmeOptions, defaultProgram
         </span>
       </label>
 
-      {engaged && <TurnstileControl key={turnstileKey} siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />}
+      {engaged && TURNSTILE_SITE_KEY && <TurnstileControl key={turnstileKey} siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />}
 
       <div className="sr-only" aria-hidden="true">
         <label htmlFor={`${idPrefix}-website`}>Website</label>

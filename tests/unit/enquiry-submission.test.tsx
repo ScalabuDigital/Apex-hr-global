@@ -2,7 +2,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { POST } from "@/app/api/enquiries/route";
 import { EnquiryServiceError, submitEnquiry } from "@/features/enquiries/enquiry-service";
-import { ContactEnquiryForm } from "@/components/content/contact-enquiry-form";
 
 const idempotencyKey = "e9f00bd2-107c-4ac1-9b62-f021884f5e88";
 const enquiryUuid = "45b10965-2582-41ce-a83d-71eb747b2fc4";
@@ -90,6 +89,17 @@ describe("website enquiries — server", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("sends without a Cloudflare check when this site has no Turnstile secret, but still traps bots", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "");
+    const fetchMock = mockServices(jsonResponse({ success: true, data: { uuid: enquiryUuid, duplicate: false } }, 201));
+    await expect(submitEnquiry(buildForm({ website: "spam" }), "")).rejects.toBeInstanceOf(EnquiryServiceError);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await expect(submitEnquiry(buildForm({ turnstileToken: "" }), "")).resolves.toEqual({ enquiryId: enquiryUuid, duplicate: false });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(String(fetchMock.mock.calls[0][0])).toBe("https://blog.apexhrllc.co.uk/wp-json/apex-hr/v1/enquiries");
+  });
+
   it("accepts a CV only with a candidate enquiry", async () => {
     const cv = new File(["%PDF-1.7 valid test document"], "cv.pdf", { type: "application/pdf" });
     mockServices(jsonResponse({ success: true, data: { uuid: enquiryUuid, duplicate: false } }, 201));
@@ -121,9 +131,12 @@ describe("website enquiries — server", () => {
 
 describe("website enquiries — contact form", () => {
   it("posts to the server instead of opening the visitor's email app", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "1x00000000000000000000AA");
+    vi.resetModules();
+    const { ContactEnquiryForm: Form } = await import("@/components/content/contact-enquiry-form");
     const fetchMock = vi.fn(async () => jsonResponse({ success: true, enquiryId: enquiryUuid }, 201));
     vi.stubGlobal("fetch", fetchMock);
-    const { container } = render(<ContactEnquiryForm />);
+    const { container } = render(<Form />);
     expect(container.innerHTML).not.toContain("mailto:");
 
     fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Alex Taylor" } });
@@ -147,6 +160,7 @@ describe("website enquiries — sent state", () => {
         </button>
       ),
     }));
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "1x00000000000000000000AA");
     vi.resetModules();
     const { ContactEnquiryForm: Form } = await import("@/components/content/contact-enquiry-form");
     const fetchMock = vi.fn(async () => jsonResponse({ success: true, enquiryId: enquiryUuid }, 201));
@@ -171,5 +185,26 @@ describe("website enquiries — sent state", () => {
     expect(body.get("turnstileToken")).toBe("token");
     await screen.findByText(/your enquiry has been sent to apex hr/i);
     vi.doUnmock("@/components/jobs/turnstile-control");
+  });
+
+  it("sends straight away with no security box when this site has no Turnstile key", async () => {
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "");
+    vi.resetModules();
+    const { ContactEnquiryForm: Form } = await import("@/components/content/contact-enquiry-form");
+    const fetchMock = vi.fn(async () => jsonResponse({ success: true, enquiryId: enquiryUuid }, 201));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const { container } = render(<Form />);
+    fireEvent.focus(screen.getByLabelText("Your name"));
+    fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Alex Taylor" } });
+    fireEvent.change(screen.getByLabelText("Email address"), { target: { value: "alex@example.test" } });
+    fireEvent.change(screen.getByLabelText("A little context"), { target: { value: "We need help." } });
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(screen.queryByText(/security check/i)).toBeNull();
+    fireEvent.submit(container.querySelector("form")!);
+
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+    expect((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body).toBeInstanceOf(FormData);
+    await screen.findByText(/your enquiry has been sent to apex hr/i);
   });
 });

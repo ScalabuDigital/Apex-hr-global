@@ -56,7 +56,7 @@ export function JobApplicationForm({ vacancy }: { vacancy: Vacancy }) {
   const submitApplication = handleSubmit(async (values) => {
     setSubmissionMessage("");
     setSubmissionError("");
-    if (!turnstileToken) {
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setSubmissionError("Complete the security check before submitting your application.");
       return;
     }
@@ -168,10 +168,12 @@ export function JobApplicationForm({ vacancy }: { vacancy: Vacancy }) {
           <FieldError id="application-consent" message={errors.privacyConsent?.message} />
         </div>
 
-        <div aria-describedby="application-security-help">
-          <TurnstileControl siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />
-          <p id="application-security-help" className="sr-only">Complete the security check to submit your application.</p>
-        </div>
+        {TURNSTILE_SITE_KEY && (
+          <div aria-describedby="application-security-help">
+            <TurnstileControl siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />
+            <p id="application-security-help" className="sr-only">Complete the security check to submit your application.</p>
+          </div>
+        )}
 
         <div className="sr-only" aria-hidden="true">
           <label htmlFor="application-website">Website</label>
@@ -182,7 +184,7 @@ export function JobApplicationForm({ vacancy }: { vacancy: Vacancy }) {
         {submissionMessage && <p className="text-body font-semibold text-navy" role="status">{submissionMessage}</p>}
         <button
           type="submit"
-          disabled={isSubmitting || !TURNSTILE_SITE_KEY}
+          disabled={isSubmitting}
           className="inline-flex min-h-12 items-center justify-center rounded-md bg-navy px-6 font-semibold text-white hover:bg-navy/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isSubmitting ? "Submitting application…" : "Submit Application"}

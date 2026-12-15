@@ -128,7 +128,7 @@ export function ContactEnquiryForm() {
     event.preventDefault();
     if (sending) return;
     setStatus(null);
-    if (!turnstileToken) {
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
       setStatus({ kind: "error", text: "Please complete the security check, then press Send again." });
       return;
     }
@@ -341,7 +341,7 @@ export function ContactEnquiryForm() {
 
       {engaged && (
         <div>
-          <TurnstileControl key={turnstileKey} siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />
+          {TURNSTILE_SITE_KEY && <TurnstileControl key={turnstileKey} siteKey={TURNSTILE_SITE_KEY} onVerify={verifyTurnstile} />}
         </div>
       )}
 

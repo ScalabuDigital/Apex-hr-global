@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { siteConfig } from "@/config/site";
 import { validateCvFile } from "@/features/jobs/application-validation";
-import { ApplicationServiceError, getWordPressEndpoint, verifyTurnstile } from "@/features/jobs/application-service";
+import { ApplicationServiceError, getWordPressEndpoint, isTurnstileRequired, verifyTurnstile } from "@/features/jobs/application-service";
 
 /**
  * Website enquiries (contact and training forms). The browser posts here;
@@ -195,21 +195,23 @@ export async function submitEnquiry(formData: FormData, ipAddress: string) {
     }
   }
 
-  const token = text(formData, "turnstileToken");
-  if (!token || token.length > 2_048) {
-    throw new EnquiryServiceError("security-check-failed", 400, "Complete the security check before sending.");
-  }
-  try {
-    await verifyTurnstile(token, ipAddress);
-  } catch (error) {
-    if (error instanceof ApplicationServiceError) {
-      throw new EnquiryServiceError(
-        error.code,
-        error.status,
-        error.code === "security-check-failed" ? "Complete the security check before sending." : UNAVAILABLE,
-      );
+  if (isTurnstileRequired()) {
+    const token = text(formData, "turnstileToken");
+    if (!token || token.length > 2_048) {
+      throw new EnquiryServiceError("security-check-failed", 400, "Complete the security check before sending.");
     }
-    throw error;
+    try {
+      await verifyTurnstile(token, ipAddress);
+    } catch (error) {
+      if (error instanceof ApplicationServiceError) {
+        throw new EnquiryServiceError(
+          error.code,
+          error.status,
+          error.code === "security-check-failed" ? "Complete the security check before sending." : UNAVAILABLE,
+        );
+      }
+      throw error;
+    }
   }
 
   const result = await forwardEnquiry(submission);
