@@ -12,12 +12,12 @@ import { cityContent, cityPath } from "@/content/cities";
 import {
   aboutPageContent,
   contactPageContent,
-  findTalentPageContent,
   forCandidatesPageContent,
   forEmployersPageContent,
   jobsPageContent,
   talentPoolPageContent,
 } from "@/content/supporting-pages-data";
+import { findTalentPageContent } from "@/content/find-talent";
 import { privacyPolicyLead } from "@/content/privacy-policy-data";
 import { TRAINING_SECTIONS, programmeSection, trainingHubs, trainingProgrammePath, trainingProgrammes } from "@/config/training";
 import { getTrainingHubContent, getTrainingProgrammeContent } from "@/content/training-data";

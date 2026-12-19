@@ -195,47 +195,6 @@ export const forCandidatesPageContent: InfoPageContent = {
   primaryCta: { label: "Job Board", href: routes.jobs.path },
 };
 
-export const findTalentPageContent: InfoPageContent = {
-  kicker: "Find Talent",
-  heading: "Tell us about your hiring need",
-  lead: "Share a few details about the role and an Apex HR advisor will follow up to discuss how we can help.",
-  sections: [
-    {
-      heading: "What we'll ask",
-      list: [
-        "The role, the country and city it is based in, and the employment type",
-        "Seniority, timeline and any specific requirements",
-        "Whether the role is open to international candidates or relocation",
-        "Your company and the best way to reach you",
-      ],
-    },
-    {
-      heading: "Hiring in the countries we support",
-      body: "Apex HR supports hiring across Africa, North America, Europe and the Middle East. Pay levels, notice periods, right-to-work checks and candidate expectations differ in each market, so we shape the search, assessment and offer around the country the role is based in.",
-    },
-    {
-      heading: "Ways we can help you hire",
-      list: [
-        "Permanent recruitment for individual roles",
-        "Executive search for senior and confidential appointments",
-        "Contract and interim staffing for project or temporary needs",
-        "Recruitment process outsourcing for sustained, high-volume hiring",
-        "Graduate and early-careers programmes",
-      ],
-    },
-    {
-      heading: "What happens after you submit",
-      body: "An Apex HR advisor reviews your enquiry and follows up to discuss the role and the right way to support your hiring need, whether that's recruitment, RPO or a related HR service. Together we agree the brief, the process and the timeline before any search begins.",
-    },
-  ],
-  faqs: [
-    { id: "timeline", question: "How quickly will someone respond?", answer: "An advisor follows up as soon as practical after reviewing your enquiry; specific response times are not guaranteed on this page." },
-    { id: "fees", question: "How are recruitment fees structured?", answer: "Fees depend on the service and the role. Permanent recruitment is commonly charged as a percentage of first-year salary on a contingency or retained basis. Apex HR confirms the fee basis in writing before any work starts." },
-    { id: "international", question: "Can you recruit candidates from another country for our role?", answer: "Yes, where the role and your organisation can support it. We will discuss relocation, visas and onboarding early, and work alongside qualified immigration advisers on permit applications." },
-    { id: "confidential", question: "Can a search be kept confidential?", answer: "Yes. Confidential searches, for example to replace a senior leader, are handled discreetly, with candidates approached directly and your company name shared only when appropriate." },
-  ],
-};
-
 export const jobsPageContent: InfoPageContent = {
   kicker: "Jobs",
   heading: "Apex HR Job Board",
