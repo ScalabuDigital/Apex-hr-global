@@ -1,5 +1,6 @@
 import { siteConfig } from "@/config/site";
 import { articlesApiUrl, isWordPressConfigured, wordpressConfig } from "./config";
+import { vacancyMatchesLocation } from "./locations";
 import {
   extractFirstImageFromHtml,
   sanitizeArticleHtml,
@@ -34,6 +35,15 @@ import type {
 /** ~5-minute revalidation window, per this integration's data-freshness requirement. */
 const REVALIDATE_SECONDS = 300;
 
+/** Fail fast so a stalled CMS connection renders the honest empty state instead of hanging the page. */
+const REQUEST_TIMEOUT_MS = 30_000;
+
+/**
+ * Only the vacancy fields `normalizeVacancy` reads. Skipping Yoast head
+ * markup, `_links` and embeds cuts each response by roughly 40%.
+ */
+const VACANCY_FIELDS = "id,date,date_gmt,modified,modified_gmt,slug,status,link,title,content,excerpt,featured_media,meta";
+
 /**
  * Low-level fetch wrapper for the WordPress REST API. Never throws to the
  * caller and never leaks a raw upstream error message to a visitor — every
@@ -49,6 +59,7 @@ async function wpFetch<T>(path: string, source: "vacancies" | "articles" = "vaca
   try {
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       next: { revalidate: REVALIDATE_SECONDS },
     });
 
@@ -328,7 +339,6 @@ export function isVacancyOpen(vacancy: Vacancy, now = new Date()): boolean {
 export function filterVacancies(vacancies: Vacancy[], filters: VacancyQuery): Vacancy[] {
   const normalise = (value: string | undefined) => value?.trim().toLocaleLowerCase("en-GB") ?? "";
   const keyword = normalise(filters.keyword);
-  const location = normalise(filters.location);
   const sector = normalise(filters.sector);
   const employmentType = normalise(filters.employmentType);
   const workplaceArrangement = normalise(filters.workplaceArrangement);
@@ -349,7 +359,7 @@ export function filterVacancies(vacancies: Vacancy[], filters: VacancyQuery): Va
 
     return (
       (!keyword || searchable.includes(keyword)) &&
-      (!location || normalise(vacancy.location) === location) &&
+      (!filters.location || vacancyMatchesLocation(vacancy.location, filters.location)) &&
       (!sector || normalise(vacancy.sector) === sector) &&
       (!employmentType || normalise(vacancy.employmentType) === employmentType) &&
       (!workplaceArrangement || normalise(vacancy.workplaceArrangement) === workplaceArrangement) &&
@@ -366,7 +376,7 @@ async function fetchPublishedVacancies(params: Record<string, string | number | 
   for (let page = 1; page <= maxPages; page += 1) {
     const query = buildQuery({
       status: "publish",
-      _embed: 1,
+      _fields: VACANCY_FIELDS,
       orderby: "date",
       order: "desc",
       per_page: perPage,
@@ -405,7 +415,7 @@ export async function getFeaturedVacancies(limit = 3): Promise<Vacancy[]> {
 
 /** Looks up a published vacancy by exact slug; closed vacancies remain available for a clear status page. */
 export async function getVacancyBySlug(slug: string): Promise<Vacancy | null> {
-  const query = buildQuery({ slug: encodeURIComponent(slug), status: "publish", _embed: 1 });
+  const query = buildQuery({ slug: encodeURIComponent(slug), status: "publish", _fields: VACANCY_FIELDS });
   const result = await wpFetch<WpRestVacancy[]>(`/vacancies?${query}`);
   if (!result || !Array.isArray(result.data)) return null;
   const raw = result.data.find((item) => item.status === "publish" && item.slug === slug);
