@@ -111,13 +111,13 @@ describe("4 & 5. Every indexable URL appears exactly once across the child sitem
     expect(new Set(actual).size).toBe(actual.length);
   });
 
-  it("totals 215 unique URLs across the child sitemaps in this WordPress-unconfigured test environment", async () => {
+  it("totals 216 unique URLs across the child sitemaps in this WordPress-unconfigured test environment", async () => {
     const actual: string[] = [];
     for (const path of CHILD_SITEMAP_PATHS) {
       const { doc } = await xmlDocFrom(await CHILD_SITEMAP_HANDLERS[path]());
       actual.push(...locsOf(doc, "url"));
     }
-    expect(new Set(actual).size).toBe(215);
+    expect(new Set(actual).size).toBe(216);
   });
 });
 
@@ -200,7 +200,6 @@ describe("11. No redirect source or noindex URL is included", () => {
   it("excludes known noindex routes while including the indexable Job Board", async () => {
     const noindexPaths = [
       routes.talentPool.path,
-      routes.findTalent.path,
       routes.resources.path,
       routes.caseStudies.path,
       routes.experts.path,
@@ -214,6 +213,7 @@ describe("11. No redirect source or noindex URL is included", () => {
       expect(allLocs.has(p), p).toBe(false);
     }
     expect(allLocs.has(routes.jobs.path)).toBe(true);
+    expect(allLocs.has(routes.findTalent.path)).toBe(true);
   });
 });
 
