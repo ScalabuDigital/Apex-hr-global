@@ -239,7 +239,7 @@ describe("Route inventory and sitemap", () => {
     );
   });
 
-  it("sitemap contains exactly 215 URLs, matching the indexable manifest entries, with no lastModified field", async () => {
+  it("sitemap contains exactly 216 URLs, matching the indexable manifest entries, with no lastModified field", async () => {
     // WordPress is unconfigured in the test environment (no WORDPRESS_API_URL),
     // so sitemap() contributes zero article entries here — see
     // tests/unit/wordpress.test.ts for WordPress-specific sitemap coverage
@@ -248,9 +248,9 @@ describe("Route inventory and sitemap", () => {
     // docs/URL-DECISION-REGISTER.md D-016) + /privacy-policy/, /partnership/
     // and the confirmed Job Board (/jobs/, D-019).
     const entries = flattenSitemapGroups(await getSitemapGroups());
-    // Global site: 215 = 12 pages + 124 service (incl. 28 Nigeria training) + 17 sector + 12 country + 42 city
+    // Global site: 216 = 13 pages + 124 service (incl. 28 Nigeria training) + 17 sector + 12 country + 42 city
     // pages; UK-only talent-acquisition role pages are canonical on the UK site.
-    expect(entries.length).toBe(215);
+    expect(entries.length).toBe(216);
     expect(entries.length).toBe(contentManifest.filter((e) => e.indexable).length);
     for (const entry of entries) {
       expect(entry.lastModified).toBeUndefined();
@@ -273,7 +273,6 @@ describe("Route inventory and sitemap", () => {
     // below and tests/unit/insights-seo.test.ts.
     const noindexPaths = [
       routes.talentPool.path,
-      routes.findTalent.path,
       routes.resources.path,
       routes.caseStudies.path,
       routes.experts.path,
